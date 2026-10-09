@@ -12,7 +12,17 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Superseded V1 implementation retained only as a historical reference.
+    "app/site-app.tsx",
   ]),
+  {
+    files: ["app/site-app-v2.tsx"],
+    rules: {
+      // This session-local demo intentionally hydrates browser state and
+      // synchronizes route-backed selections after mount.
+      "react-hooks/set-state-in-effect": "off",
+    },
+  },
   {
     files: ["components/ui/**/*.{ts,tsx}", "hooks/use-mobile.ts"],
     rules: {
