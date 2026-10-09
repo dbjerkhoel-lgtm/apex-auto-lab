@@ -15,9 +15,13 @@ test("global layout renders the HITS demo navigation on every route", () => {
 
 test("outbound links retain APEX attribution and same-tab browser behavior", () => {
   assert.match(nav, /handsinthesmoke\.com\/showroom/);
-  assert.match(nav, /handsinthesmoke\.com\/contact/);
+  assert.match(nav, /handsinthesmoke\.com\/websites/);
+  assert.match(nav, /project-inquiry/);
   assert.match(nav, /demo_id=apex_auto_lab/g);
   assert.match(nav, /return=https%3A%2F%2Fapex-auto-lab\.handsinthesmoke\.com/);
+  assert.match(nav, /hits_return/);
+  assert.match(nav, /sessionStorage/);
+  assert.match(nav, /url\.origin !== "https:\/\/handsinthesmoke\.com"/);
   assert.doesNotMatch(nav, /target=["']_blank/);
 });
 
