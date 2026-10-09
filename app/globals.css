@@ -35,10 +35,10 @@ html,body{max-width:100%;overflow-x:hidden}.filter-groups{display:grid;gap:13px;
 .hits-demo-nav__identity{display:flex;align-items:center;gap:10px;min-width:0;margin:0;color:#d8dde3;font-size:.68rem;font-weight:760;line-height:1.1;white-space:nowrap}
 .hits-demo-nav__mark{display:inline-grid;place-items:center;min-width:46px;height:26px;padding:0 8px;border:1px solid rgba(167,175,184,.72);border-left:3px solid var(--blue);background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.015));color:var(--warm);font-size:.76rem;letter-spacing:.13em}
 .hits-demo-nav__links{display:flex;align-items:center;justify-content:flex-end;gap:8px}
-.hits-demo-nav__links a{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 13px;border:1px solid rgba(167,175,184,.56);color:var(--warm);background:rgba(255,255,255,.025);font-size:.62rem;font-weight:800;line-height:1.1;letter-spacing:.085em;text-decoration:none;transition:color .18s ease,border-color .18s ease,background-color .18s ease,box-shadow .18s ease}
-.hits-demo-nav__links a:last-child{border-color:rgba(45,140,255,.78);background:rgba(45,140,255,.12)}
-.hits-demo-nav__links a:hover,.hits-demo-nav__links a:focus-visible{border-color:var(--blue2);background:rgba(45,140,255,.18);color:#fff;box-shadow:0 0 0 1px rgba(45,140,255,.12),inset 0 0 18px rgba(45,140,255,.08)}
-.hits-demo-nav__links a:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.hits-demo-nav__links a,.hits-demo-nav__links button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 13px;border:1px solid rgba(167,175,184,.56);color:var(--warm);background:rgba(255,255,255,.025);font-size:.62rem;font-weight:800;line-height:1.1;letter-spacing:.085em;text-decoration:none;text-transform:uppercase;white-space:nowrap;transition:color .18s ease,border-color .18s ease,background-color .18s ease,box-shadow .18s ease}
+.hits-demo-nav__links .hits-demo-nav__tour,.hits-demo-nav__links a:last-child{border-color:rgba(45,140,255,.78);background:rgba(45,140,255,.12)}
+.hits-demo-nav__links a:hover,.hits-demo-nav__links a:focus-visible,.hits-demo-nav__links button:hover,.hits-demo-nav__links button:focus-visible{border-color:var(--blue2);background:rgba(45,140,255,.18);color:#fff;box-shadow:0 0 0 1px rgba(45,140,255,.12),inset 0 0 18px rgba(45,140,255,.08)}
+.hits-demo-nav__links a:focus-visible,.hits-demo-nav__links button:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
 .site-header{top:var(--hits-demo-nav-height)}
 .admin-side{top:var(--hits-demo-nav-height);height:calc(100vh - var(--hits-demo-nav-height))}
 
@@ -47,8 +47,9 @@ html,body{max-width:100%;overflow-x:hidden}.filter-groups{display:grid;gap:13px;
   .hits-demo-nav{display:grid;grid-template-rows:30px 46px;gap:0;height:var(--hits-demo-nav-height);padding:4px 10px}
   .hits-demo-nav__identity{justify-content:center;max-width:100%;font-size:.58rem;letter-spacing:.055em}
   .hits-demo-nav__mark{min-width:40px;height:22px;padding:0 6px;font-size:.66rem}
-  .hits-demo-nav__links{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;width:100%;min-width:0}
-  .hits-demo-nav__links a{min-width:0;min-height:44px;padding:4px 8px;font-size:.58rem;line-height:1.15;text-align:center;white-space:normal}
+  .hits-demo-nav__links{display:flex;justify-content:flex-start;gap:7px;width:100%;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .hits-demo-nav__links::-webkit-scrollbar{display:none}
+  .hits-demo-nav__links a,.hits-demo-nav__links button{flex:0 0 auto;min-height:44px;padding:4px 10px;font-size:.56rem;line-height:1.15;text-align:center}
 }
 
 @media(max-width:350px){
@@ -56,7 +57,7 @@ html,body{max-width:100%;overflow-x:hidden}.filter-groups{display:grid;gap:13px;
   .hits-demo-nav__identity{gap:6px;font-size:.49rem;letter-spacing:.04em}
   .hits-demo-nav__mark{min-width:36px;padding-inline:4px}
   .hits-demo-nav__links{gap:5px}
-  .hits-demo-nav__links a{padding-inline:5px;font-size:.54rem;letter-spacing:.065em}
+  .hits-demo-nav__links a,.hits-demo-nav__links button{padding-inline:7px;font-size:.52rem;letter-spacing:.065em}
 }
 /* HITS Experience Lab V6 contextual walkthrough */
 [data-tour-active="true"]{position:relative!important;z-index:82!important;outline:3px solid #b7dfff!important;outline-offset:5px;box-shadow:0 0 0 8px rgba(21,61,97,.42),0 0 38px rgba(51,143,255,.8)!important;animation:hits-apex-target 1.6s ease-in-out infinite}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { apexTourStorageKey, type ApexTourState } from "./guided-demo-tour";
 
 const defaultShowroomUrl =
   "https://handsinthesmoke.com/showroom?demo=apex_auto_lab&demo_id=apex_auto_lab&utm_source=apex_auto_lab&utm_medium=demo_navigation&utm_campaign=interactive_demos&utm_content=return_showroom#interactive-demos";
@@ -23,6 +24,7 @@ function safeShowroomReturn(value: string | null) {
 
 export function HitsDemoNav() {
   const [showroomUrl, setShowroomUrl] = useState(defaultShowroomUrl);
+  const [tour, setTour] = useState<ApexTourState | null>(null);
 
   useEffect(() => {
     const incoming = safeShowroomReturn(new URLSearchParams(window.location.search).get("hits_return"));
@@ -39,6 +41,33 @@ export function HitsDemoNav() {
     return () => { cancelled = true; };
   }, []);
 
+  useEffect(() => {
+    const read = () => {
+      try {
+        setTour(JSON.parse(sessionStorage.getItem(apexTourStorageKey) || "null"));
+      } catch {
+        setTour(null);
+      }
+    };
+    const update = (event: Event) => setTour((event as CustomEvent<ApexTourState>).detail);
+    read();
+    window.addEventListener("hits-apex-tour-state", update);
+    return () => window.removeEventListener("hits-apex-tour-state", update);
+  }, []);
+
+  const beginTour = (action: "restart" | "resume") => {
+    const record = tour?.recordId ? `&record=${encodeURIComponent(tour.recordId)}` : "";
+    const destination = action === "restart" || !tour || tour.step === 0
+      ? "/"
+      : tour.step <= 2
+        ? "/estimate"
+        : `/admin?workspace=Requests${record}`;
+    const join = destination.includes("?") ? "&" : "?";
+    // Full-document navigation keeps session state reliable across public/Admin routes.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.assign(`${destination}${join}hits_guided=1&hits_tour_action=${action}`);
+  };
+
   return (
     <aside
       className="hits-demo-nav"
@@ -52,6 +81,10 @@ export function HitsDemoNav() {
       </p>
 
       <nav className="hits-demo-nav__links" aria-label="Hands in the Smoke links">
+        {tour && !tour.complete ? <>
+          <button className="hits-demo-nav__tour" onClick={() => beginTour("resume")}>Resume Tour</button>
+          <button onClick={() => beginTour("restart")}>Restart</button>
+        </> : <button className="hits-demo-nav__tour" onClick={() => beginTour("restart")}>Start Guided Tour</button>}
         <a href={showroomUrl}>Return to HITS Showroom</a>
         <a href={contactUrl}>Contact the Builder</a>
       </nav>
