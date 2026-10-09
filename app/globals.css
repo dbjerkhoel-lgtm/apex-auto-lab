@@ -58,3 +58,10 @@ html,body{max-width:100%;overflow-x:hidden}.filter-groups{display:grid;gap:13px;
   .hits-demo-nav__links{gap:5px}
   .hits-demo-nav__links a{padding-inline:5px;font-size:.54rem;letter-spacing:.065em}
 }
+/* HITS Experience Lab V6 contextual walkthrough */
+[data-tour-active="true"]{position:relative!important;z-index:82!important;outline:3px solid #b7dfff!important;outline-offset:5px;box-shadow:0 0 0 8px rgba(21,61,97,.42),0 0 38px rgba(51,143,255,.8)!important;animation:hits-apex-target 1.6s ease-in-out infinite}
+.hits-tour{position:fixed;z-index:120;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:min(400px,calc(100vw - 32px));padding:20px;color:#f4f8fb;background:linear-gradient(145deg,rgba(16,24,32,.98),rgba(7,13,19,.98));border:1px solid rgba(183,223,255,.55);box-shadow:0 22px 70px rgba(0,0,0,.52)}
+.hits-tour header,.hits-tour footer,.hits-tour-complete>div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.hits-tour small{color:#8bc4ff;font-weight:800;letter-spacing:.14em}.hits-tour h2{font-size:1.35rem;margin:13px 0 8px}.hits-tour p{line-height:1.55}.hits-tour progress{width:100%;height:5px;accent-color:#338fff}.hits-tour button,.hits-tour a{min-height:42px;padding:10px 12px;border:1px solid rgba(183,223,255,.48);background:transparent;color:#fff;font:700 .7rem/1 sans-serif;letter-spacing:.08em;text-decoration:none}.hits-tour-primary{display:inline-flex;align-items:center;margin:10px 0;background:#176fc9!important}.hits-tour-close{border:0!important;font-size:1.25rem!important}.hits-tour-fallback{color:#b7dfff}.hits-tour-complete{width:min(540px,calc(100vw - 32px))}
+@keyframes hits-apex-target{50%{outline-color:#fff;box-shadow:0 0 0 10px rgba(21,61,97,.25),0 0 48px rgba(51,143,255,.66)}}
+@media(max-width:640px){.hits-tour{right:0;bottom:0;width:100%;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:44svh;overflow:auto}.hits-tour h2{font-size:1.1rem}.hits-tour p{font-size:.9rem;margin:7px 0}}
+@media(prefers-reduced-motion:reduce){[data-tour-active="true"]{animation:none!important;scroll-behavior:auto!important}}

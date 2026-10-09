@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./site-metadata";
 import { HitsDemoNav } from "../components/hits-demo-nav";
+import { GuidedDemoTour } from "../components/guided-demo-tour";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -38,6 +39,7 @@ export default function RootLayout({
       <body>
         <HitsDemoNav />
         {children}
+        <GuidedDemoTour />
       </body>
     </html>
   );
