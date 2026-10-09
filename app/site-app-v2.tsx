@@ -249,14 +249,19 @@ const initialState: DemoState = {
     transactions: [{ id: "TX-8001", invoiceId: "APEX-I-2048", type: "Payment", amount: 500, date: "Oct 8 · 10:02 AM", note: "Simulated deposit" }, { id: "TX-7992", invoiceId: "APEX-I-2031", type: "Payment", amount: 395, date: "Sep 26 · 4:12 PM", note: "Simulated card payment" }, { id: "TX-7988", invoiceId: "APEX-I-2029", type: "Refund", amount: 75, date: "Sep 20 · 1:40 PM", note: "Simulated service adjustment" }],
     messages: [{ id: "MSG-1", customerId: "cus-jordan", recordType: "Appointment", recordId: "APT-2048", channel: "SMS", template: "Appointment confirmation", body: "Your fictional APEX appointment is confirmed for Oct 8 at 9:00 AM.", date: "Oct 7 · 3:15 PM", actor: "Dana Ruiz" }],
     gallery: [
-        ["gal-tint", "Cooler cabin study", "Window Tint", "Sedan", "Ceramic tint refines privacy and cabin comfort.", "gallery-window-tint"],
-        ["gal-interior", "Cabin reset", "Interior Detailing", "SUV", "Material-safe detailing restores clean texture and finish.", "gallery-interior-detail"],
-        ["gal-exterior", "Silver finish reset", "Exterior Detailing", "Sedan", "Decontamination and finish care bring back crisp reflections.", "gallery-exterior-detail"],
-        ["gal-ceramic", "Deep blue protection", "Ceramic Coating", "Coupe", "Preparation and coating create richer gloss and easier upkeep.", "gallery-ceramic-coating"],
-        ["gal-correction", "Inspection-light clarity", "Paint Correction", "Coupe", "Measured polishing reduces swirls while protecting paint health.", "gallery-paint-correction"],
-        ["gal-ppf", "Front-end preservation", "Paint Protection Film", "Crossover", "Near-invisible film protects high-impact painted surfaces.", "gallery-paint-protection-film"],
-        ["gal-restore", "Leather revival", "Interior Restoration", "Classic Coupe", "Careful restoration revives suppleness without erasing character.", "gallery-interior-restoration"]
-    ].map((x, i) => ({ id: x[0], title: x[1], service: x[2], vehicleType: x[3], description: x[4], image: `/${x[5]}-after-v3.jpg`, beforeImage: `/${x[5]}-before-v3.jpg`, afterImage: `/${x[5]}-after-v3.jpg`, published: true, featured: i < 3, archived: false, position: i, crop: 50 })) as GalleryProject[],
+        ["gal-tint", "Cooler cabin study", "Window Tint", "Sedan", "Ceramic tint refines privacy and cabin comfort.", "/gallery-window-tint-before-v3.jpg", "/gallery-window-tint-after-v3.jpg"],
+        ["gal-tint-suv", "Quiet cabin profile", "Window Tint", "SUV", "Restrained ceramic tint softens glare without hiding the vehicle’s lines.", "/gallery-window-tint-suv-v4-before.jpg", "/gallery-window-tint-suv-v4-after.jpg"],
+        ["gal-interior", "Cabin reset", "Interior Detailing", "SUV", "Material-safe detailing restores clean texture and finish.", "/gallery-interior-detail-before-v3.jpg", "/gallery-interior-detail-after-v3.jpg"],
+        ["gal-interior-sedan", "Daily-driver cabin reset", "Interior Detailing", "Sedan", "A thorough interior detail removes everyday buildup while preserving natural material finishes.", "/gallery-interior-detail-sedan-v4-before.jpg", "/gallery-interior-detail-sedan-v4-after.jpg"],
+        ["gal-exterior", "Silver finish reset", "Exterior Detailing", "Sedan", "Decontamination and finish care bring back crisp reflections.", "/gallery-exterior-detail-before-v3.jpg", "/gallery-exterior-detail-after-v3.jpg"],
+        ["gal-exterior-crossover", "Road-film recovery", "Exterior Detailing", "Crossover", "Safe washing, wheel care, and finish refinement restore a composed studio-ready surface.", "/gallery-exterior-detail-crossover-v4-before.jpg", "/gallery-exterior-detail-crossover-v4-after.jpg"],
+        ["gal-ceramic", "Deep blue protection", "Ceramic Coating", "Coupe", "Preparation and coating create richer gloss and easier upkeep.", "/gallery-ceramic-coating-before-v3.jpg", "/gallery-ceramic-coating-after-v3.jpg"],
+        ["gal-ceramic-suv", "Graphite hydrophobic finish", "Ceramic Coating", "SUV", "A measured coating finish deepens reflections and adds believable water behavior.", "/gallery-ceramic-coating-suv-v4-before.jpg", "/gallery-ceramic-coating-suv-v4-after.jpg"],
+        ["gal-correction", "Inspection-light clarity", "Paint Correction", "Coupe", "Measured polishing reduces swirls while protecting paint health.", "/gallery-paint-correction-before-v3.jpg", "/gallery-paint-correction-after-v3.jpg"],
+        ["gal-correction-classic", "Burgundy clarity study", "Paint Correction", "Classic Coupe", "Controlled polishing clears oxidation haze while retaining authentic vintage character.", "/gallery-paint-correction-classic-v4-before.jpg", "/gallery-paint-correction-classic-v4-after.jpg"],
+        ["gal-ppf", "Front-end preservation", "Paint Protection Film", "Crossover", "Near-invisible film protects high-impact painted surfaces.", "/gallery-paint-protection-film-before-v3.jpg", "/gallery-paint-protection-film-after-v3.jpg"],
+        ["gal-restore", "Leather revival", "Interior Restoration", "Classic Coupe", "Careful restoration revives suppleness without erasing character.", "/gallery-interior-restoration-before-v3.jpg", "/gallery-interior-restoration-after-v3.jpg"]
+    ].map((x, i) => ({ id: x[0], title: x[1], service: x[2], vehicleType: x[3], description: x[4], image: x[6], beforeImage: x[5], afterImage: x[6], published: true, featured: i < 4, archived: false, position: i, crop: 50 })) as GalleryProject[],
     team: [{ id: "tm-owner", name: "Dana Ruiz", email: "dana@example.test", role: "Owner", status: "Active", permissions: allAreas.map(area => ({ area, actions: [...fullActions] })) }, { id: "tm-alex", name: "Alex Rivera", email: "alex@example.test", role: "Technician", status: "Active", permissions: basePermissions(["Today", "Jobs"], ["View", "Edit"]) }, { id: "tm-morgan", name: "Morgan Lee", email: "morgan@example.test", role: "Technician", status: "Active", permissions: basePermissions(["Today", "Jobs"], ["View", "Edit"]) }, { id: "tm-riley", name: "Riley Brooks", email: "riley@example.test", role: "Website Editor", status: "Pending", permissions: basePermissions(["Services & Packages", "Gallery", "Website Content"], ["View", "Edit", "Publish"]) }],
     audit: [{ id: "AUD-1", time: "Oct 8 · 10:42 AM", actor: "Alex Rivera", workspace: "Jobs", action: "Moved job to Quality Check", record: "APEX-J-2048", before: "Work In Progress", after: "Quality Check" }, { id: "AUD-2", time: "Oct 8 · 9:18 AM", actor: "Dana Ruiz", workspace: "Quotes", action: "Created quote revision 2", record: "APEX-Q-1047", before: "Version 1", after: "Version 2" }, { id: "AUD-3", time: "Oct 8 · 8:54 AM", actor: "Demo visitor", workspace: "Requests", action: "Created estimate request", record: "APEX-R-1047" }],
     cms: { heroTitle: "YOUR VEHICLE. OUR STANDARD.", heroBody: "Precision-led protection, restoration, and finish work—connected from first estimate to completed service record.", heroImage: "/apex-hero.png", about: "APEX AUTO LAB is a fictional premium automotive studio created to demonstrate a complete connected service experience.", mission: "Make expert vehicle care understandable, accountable, and beautifully documented.", motto: "PRECISION IN EVERY DETAIL.", contact: "Fictional Modesto, California · (555) 010-APEX", hours: "Mon–Fri 8–6 · Sat by appointment", published: true, crop: 50 }
@@ -339,14 +344,14 @@ export default function SiteAppV2() {
     const [ready, setReady] = useState(false);
     const [menu, setMenu] = useState(false);
     const [toast, setToast] = useState("");
-    useEffect(() => { setPath(location.pathname); const saved = sessionStorage.getItem("apex-demo-state-v3"); if (saved)
+    useEffect(() => { setPath(location.pathname); const saved = sessionStorage.getItem("apex-demo-state-v4"); if (saved)
         try {
             setState(JSON.parse(saved));
         }
         catch { } setReady(true); const pop = () => setPath(location.pathname); addEventListener("popstate", pop); return () => removeEventListener("popstate", pop); }, []);
     useEffect(() => { if (ready)
         try {
-            sessionStorage.setItem("apex-demo-state-v3", JSON.stringify(state));
+            sessionStorage.setItem("apex-demo-state-v4", JSON.stringify(state));
         }
         catch {
             setToast("This browser’s temporary storage is full. Remove a photo before saving more.");
@@ -356,8 +361,8 @@ export default function SiteAppV2() {
     const nav = (href: string) => { history.pushState({}, "", href); setPath(new URL(href, location.origin).pathname); setMenu(false); scrollTo({ top: 0, behavior: "smooth" }); };
     const mutate = (fn: (draft: DemoState) => void, message?: string) => setState(prev => { const next = structuredClone(prev); fn(next); if (message)
         setToast(message); return next; });
-    const reset = () => { sessionStorage.removeItem("apex-demo-state-v3"); setState(structuredClone(initialState)); setToast("Demo restored to its original fictional records."); };
-    const route = path === "/" ? <Home state={state} nav={nav}/> : path === "/services" ? <ServicesPage state={state} nav={nav}/> : path.startsWith("/services/") ? <ServicePage state={state} slug={path.split("/")[2]} nav={nav}/> : path === "/packages" ? <PackagesPage state={state} nav={nav}/> : path === "/estimate" ? <EstimatePageV3 state={state} mutate={mutate} nav={nav}/> : path === "/gallery" ? <GalleryPageV3 state={state} nav={nav}/> : path === "/about" ? <AboutPage state={state} nav={nav}/> : path === "/contact" ? <ContactPage state={state} nav={nav}/> : path === "/track" ? <TrackPage state={state} nav={nav}/> : path.startsWith("/quote") ? <QuotePage state={state} mutate={mutate} nav={nav}/> : path.startsWith("/invoice") ? <InvoicePage state={state} mutate={mutate}/> : path.startsWith("/admin") ? <Admin state={state} mutate={mutate} nav={nav} reset={reset}/> : <NotFound nav={nav}/>;
+    const reset = () => { sessionStorage.removeItem("apex-demo-state-v3"); sessionStorage.removeItem("apex-demo-state-v4"); setState(structuredClone(initialState)); setToast("Demo restored to its original fictional records."); };
+    const route = path === "/" ? <Home state={state} nav={nav}/> : path === "/services" ? <ServicesPage state={state} nav={nav}/> : path.startsWith("/services/") ? <ServicePage state={state} slug={path.split("/")[2]} nav={nav}/> : path === "/packages" ? <PackagesPage state={state} nav={nav}/> : path === "/estimate" ? <EstimatePageV3 state={state} mutate={mutate} nav={nav}/> : path === "/gallery" ? <GalleryPageV4 state={state} nav={nav}/> : path === "/about" ? <AboutPage state={state} nav={nav}/> : path === "/contact" ? <ContactPage state={state} nav={nav}/> : path === "/track" ? <TrackPage state={state} nav={nav}/> : path.startsWith("/quote") ? <QuotePage state={state} mutate={mutate} nav={nav}/> : path.startsWith("/invoice") ? <InvoicePage state={state} mutate={mutate}/> : path.startsWith("/admin") ? <Admin state={state} mutate={mutate} nav={nav} reset={reset}/> : <NotFound nav={nav}/>;
     return <div className={path.startsWith("/admin") ? "app admin-app" : "app"}><DemoBar /><Header nav={nav} menu={menu} setMenu={setMenu}/>{route}{!path.startsWith("/admin") && <Footer state={state} nav={nav}/>}<div className={toast ? "toast show" : "toast"} role="status">{toast}</div></div>;
 }
 function A({ href, nav, children, className = "", title }: {
@@ -386,10 +391,12 @@ function Home({ state, nav }: {
     const shown = state.services.filter(s => s.published);
     const [active, setActive] = useState(0);
     const s = shown[active] || shown[0];
+    const publishedGallery = state.gallery.filter(g => g.published && !g.archived).sort((a, b) => a.position - b.position);
+    const featuredGallery = [...publishedGallery.filter(g => g.featured), ...publishedGallery.filter(g => !g.featured)].slice(0, 2);
     return <main><section className="hero"><img src={state.cms.heroImage} alt="Fictional premium vehicle in the APEX studio" style={{ objectPosition: `50% ${state.cms.crop}%` }}/><div className="hero-shade"/><div className="hero-copy"><p className="eyebrow">APEX AUTO LAB · PREMIUM VEHICLE CARE</p><h1>{state.cms.heroTitle.split(". ").map((x, i) => <span key={i}>{x}{i === 0 ? "." : ""}</span>)}</h1><p>{state.cms.heroBody}</p><div className="actions"><A href="/estimate" nav={nav} className="btn">Build your estimate</A><A href="/services" nav={nav} className="btn ghost">Explore services</A></div></div><div className="hero-index"><span>PRECISION / PROTECTION / CRAFT</span><span>FICTIONAL HITS DEMONSTRATION</span></div></section>
  <section className="wrap intro"><p className="kicker blue">THE APEX STANDARD</p><h2>One studio. One connected service record.</h2><p>From the first question to the final invoice, every handoff stays clear. Everyday drivers are as welcome as specialty vehicles.</p><div className="statline"><span><b>01</b>Condition-led</span><span><b>02</b>Itemized</span><span><b>03</b>Documented</span></div></section>
  <section className="selector section dark"><div className="wrap"><div className="section-head"><div><p className="kicker blue">SERVICES / {String(active + 1).padStart(2, "0")}</p><h2>Choose your focus.</h2></div><div className="selector-controls"><button onClick={() => setActive((active + shown.length - 1) % shown.length)} aria-label="Previous service">←</button><button onClick={() => setActive((active + 1) % shown.length)} aria-label="Next service">→</button></div></div><div className="selector-grid"><div className="selector-list">{shown.map((x, i) => <button key={x.id} className={i === active ? "active" : ""} onClick={() => setActive(i)}><span>0{i + 1}</span>{x.name}</button>)}</div><div className="selector-image"><img src={s.image} alt={`${s.name} illustrative result`}/><span>{s.price}</span></div><div className="selector-copy"><h3>{s.name}</h3><p>{s.short}</p><ul>{s.benefits.map(b => <li key={b}>{b}</li>)}</ul><A href={`/services/${s.slug}`} nav={nav} className="text-link">View service details</A></div></div></div></section>
- <section className="section work"><div className="wrap"><div className="section-head"><div><p className="kicker">ILLUSTRATIVE DEMO RESULTS</p><h2>Measured in the details.</h2></div><A href="/gallery" nav={nav} className="text-link">View all work</A></div><div className="work-grid">{state.gallery.filter(g => g.featured && g.published && !g.archived).slice(0, 2).map((g, i) => <figure className={i === 0 ? "wide" : ""} key={g.id}><img src={g.image} alt={`${g.title} fictional before and after`}/><figcaption><b>{g.title}</b><span>{g.service}</span></figcaption></figure>)}</div></div></section>
+ <section className="section work"><div className="wrap"><div className="section-head"><div><p className="kicker">ILLUSTRATIVE DEMO RESULTS</p><h2>Measured in the details.</h2></div><A href="/gallery" nav={nav} className="text-link">View all work</A></div><div className="work-grid">{featuredGallery.map((g, i) => <figure className={i === 0 ? "wide" : ""} key={g.id}><img src={g.afterImage || g.image} alt={`${g.title} fictional completed result`}/><figcaption><b>{g.title}</b><span>{g.service}</span></figcaption></figure>)}</div></div></section>
  <section className="section process"><div className="wrap"><p className="kicker blue">HOW IT WORKS</p><h2>One connected journey.</h2><div className="steps">{[["01", "Tell us about the vehicle"], ["02", "Review the itemized quote"], ["03", "Confirm the appointment"], ["04", "Follow work to completion"]].map(x => <div key={x[0]}><b>{x[0]}</b><p>{x[1]}</p></div>)}</div><A href="/estimate" nav={nav} className="btn">Start your estimate</A></div></section><section className="final-cta"><h2>Ready to define the right service plan?</h2><A href="/estimate" nav={nav} className="btn light">Build your estimate</A></section></main>;
 }
 function ServicesPage({ state, nav }: {
@@ -506,6 +513,30 @@ function GalleryPageV3({ state, nav }: {
     state: DemoState;
     nav: (s: string) => void;
 }) { const query = typeof location !== "undefined" ? new URLSearchParams(location.search).get("service") : null; const [serviceFilter, setServiceFilter] = useState(query || "All"); const [vehicleFilter, setVehicleFilter] = useState("All"); const items = state.gallery.filter(g => g.published && !g.archived).sort((a, b) => a.position - b.position); const services = ["All", ...Array.from(new Set(items.map(x => x.service)))]; const vehicles = ["All", ...Array.from(new Set(items.map(x => x.vehicleType)))]; const shown = items.filter(x => (serviceFilter === "All" || x.service === serviceFilter) && (vehicleFilter === "All" || x.vehicleType === vehicleFilter)); const [active, setActive] = useState(0); useEffect(() => setActive(0), [serviceFilter, vehicleFilter]); const current = shown[active]; const relatedService = current && state.services.find(s => s.name === current.service || (s.id === "svc-detail" && current.service.includes("Detailing"))); return <main><PageHero kicker="ILLUSTRATIVE DEMO RESULTS" title="Before. After. Under the lights." body="Each fictional comparison uses the same vehicle, camera position, framing, and environment—only the service condition changes."/><section className="section"><div className="wrap"><div className="filter-groups"><div><b>Service</b><div className="filters compact" role="group" aria-label="Filter by service">{services.map(f => <button className={serviceFilter === f ? "active" : ""} key={f} onClick={() => setServiceFilter(f)}>{f}</button>)}</div></div><div><b>Vehicle</b><div className="filters compact" role="group" aria-label="Filter by vehicle type">{vehicles.map(f => <button className={vehicleFilter === f ? "active" : ""} key={f} onClick={() => setVehicleFilter(f)}>{f}</button>)}</div></div></div>{current ? <><BAStage project={current}/><div className="gallery-feature-copy"><div><small>{current.service} · {current.vehicleType}</small><h2>{current.title}</h2><p>{current.description}</p>{relatedService && <A href={`/services/${relatedService.slug}`} nav={nav} className="text-link">View {relatedService.name} details</A>}</div><div className="gallery-controls"><button aria-label="Previous project" onClick={() => setActive((active + shown.length - 1) % shown.length)}>←</button><span>{active + 1} / {shown.length}</span><button aria-label="Next project" onClick={() => setActive((active + 1) % shown.length)}>→</button>{relatedService && <A href={`/packages?service=${relatedService.id}`} nav={nav} className="btn">Compare packages</A>}</div></div><div className="gallery-grid">{shown.map((g, i) => <button key={g.id} className={i === active ? "gallery-card active" : "gallery-card"} onClick={() => setActive(i)}><img src={g.afterImage || g.image} alt={`${g.title} finished fictional vehicle`}/><small>{g.service} · {g.vehicleType}</small><h2>{g.title}</h2><p>{g.description}</p></button>)}</div></> : <div className="empty"><h2>No published examples match both filters.</h2><p>Choose another service or vehicle type.</p></div>}</div></section></main>; }
+function GalleryPageV4({ state, nav }: {
+    state: DemoState;
+    nav: (s: string) => void;
+}) {
+    const query = typeof location !== "undefined" ? new URLSearchParams(location.search).get("service") : null;
+    const [serviceFilter, setServiceFilter] = useState(query || "All");
+    const [vehicleFilter, setVehicleFilter] = useState("All");
+    const [active, setActive] = useState(0);
+    const items = state.gallery.filter(g => g.published && !g.archived).sort((a, b) => a.position - b.position);
+    const services = ["All", ...Array.from(new Set(items.map(x => x.service)))];
+    const vehicles = ["All", ...Array.from(new Set(items.map(x => x.vehicleType)))];
+    const availableVehicles = new Set(items.filter(x => serviceFilter === "All" || x.service === serviceFilter).map(x => x.vehicleType));
+    const shown = items.filter(x => (serviceFilter === "All" || x.service === serviceFilter) && (vehicleFilter === "All" || x.vehicleType === vehicleFilter));
+    const chooseService = (service: string) => {
+        setServiceFilter(service);
+        if (vehicleFilter !== "All" && !items.some(x => (service === "All" || x.service === service) && x.vehicleType === vehicleFilter)) setVehicleFilter("All");
+        setActive(0);
+    };
+    const chooseVehicle = (vehicle: string) => { setVehicleFilter(vehicle); setActive(0); };
+    const resetFilters = () => { setServiceFilter("All"); setVehicleFilter("All"); setActive(0); };
+    const current = shown[Math.min(active, Math.max(0, shown.length - 1))];
+    const relatedService = current && state.services.find(s => s.name === current.service || (s.id === "svc-detail" && current.service.includes("Detailing")));
+    return <main><PageHero kicker="ILLUSTRATIVE DEMO RESULTS" title="Before. After. Under the lights." body="Twelve fictional finish studies. Within each comparison, the vehicle, camera, framing, and environment stay fixed—only the service condition changes."/><section className="section gallery-v4"><div className="wrap"><div className="gallery-filter-bar"><div className="filter-groups"><div><b>Service</b><div className="filters compact" role="group" aria-label="Filter by service">{services.map(f => <button className={serviceFilter === f ? "active" : ""} aria-pressed={serviceFilter === f} key={f} onClick={() => chooseService(f)}>{f === "All" ? "All services" : f}</button>)}</div></div><div><b>Vehicle</b><div className="filters compact" role="group" aria-label="Filter by vehicle type">{vehicles.map(f => { const disabled = f !== "All" && !availableVehicles.has(f); return <button className={vehicleFilter === f ? "active" : ""} aria-pressed={vehicleFilter === f} disabled={disabled} title={disabled ? `No ${serviceFilter} examples use this vehicle type` : undefined} key={f} onClick={() => chooseVehicle(f)}>{f === "All" ? "All vehicles" : f}</button>; })}</div></div></div><div className="filter-summary"><span>{shown.length} published {shown.length === 1 ? "example" : "examples"}</span><button className="reset-filters" disabled={serviceFilter === "All" && vehicleFilter === "All"} onClick={resetFilters}>Reset filters</button></div></div>{current ? <><BAStage project={current}/><div className="gallery-feature-copy"><div><small>{current.service} · {current.vehicleType}</small><h2>{current.title}</h2><p>{current.description}</p>{relatedService && <A href={`/services/${relatedService.slug}`} nav={nav} className="text-link">View {relatedService.name} details</A>}</div><div className="gallery-controls"><button aria-label="Previous project" onClick={() => setActive((active + shown.length - 1) % shown.length)}>←</button><span>{Math.min(active + 1, shown.length)} / {shown.length}</span><button aria-label="Next project" onClick={() => setActive((active + 1) % shown.length)}>→</button>{relatedService && <A href={`/packages?service=${relatedService.id}`} nav={nav} className="btn secondary">Compare packages</A>}{relatedService && <A href={`/estimate?service=${relatedService.id}`} nav={nav} className="btn">Estimate this service</A>}</div></div><div className="gallery-grid gallery-grid-v4">{shown.map((g, i) => <button key={g.id} className={i === active ? "gallery-card active" : "gallery-card"} onClick={() => setActive(i)}><img src={g.afterImage || g.image} alt={`${g.title} completed fictional ${g.vehicleType}`}/><small>{g.service} · {g.vehicleType}</small><h2>{g.title}</h2><p>{g.description}</p></button>)}</div></> : <div className="empty gallery-empty"><h2>No published examples are available for {serviceFilter === "All" ? "this selection" : serviceFilter}.</h2><p>The owner may have hidden or archived those examples. Reset the filters to browse the remaining published work.</p><button className="btn" onClick={resetFilters}>Show all published work</button></div>}</div></section></main>;
+}
 function AboutPage({ state, nav }: {
     state: DemoState;
     nav: (s: string) => void;
@@ -587,6 +618,8 @@ function AdminWorkspace({ tab, record, state, mutate, nav, select, setModal, all
         return <ScheduleWorkspaceV3 state={state} setModal={setModal} allowed={allowed}/>;
     if (tab === "Jobs")
         return <JobsWorkspaceV3 state={state} mutate={mutate} nav={nav} select={select} setModal={setModal} allowed={allowed} record={record} viewer={viewer}/>;
+    if (tab === "Gallery")
+        return <GalleryWorkspaceV4 state={state} mutate={mutate} setModal={setModal} allowed={allowed}/>;
     const action = (ok: boolean, fn: () => void) => { if (ok)
         fn(); };
     if (tab === "Today")
@@ -734,6 +767,51 @@ function RecordDetail({ title, close, children }: {
     close: () => void;
     children: React.ReactNode;
 }) { return <aside className="record-detail"><header><div><p className="kicker blue">SELECTED RECORD</p><h2>{title}</h2></div><button aria-label="Close record" onClick={close}>×</button></header>{children}</aside>; }
+function GalleryWorkspaceV4({ state, mutate, setModal, allowed }: {
+    state: DemoState;
+    mutate: (fn: (s: DemoState) => void, m?: string) => void;
+    setModal: (m: ModalState) => void;
+    allowed: (t: string, a?: string) => boolean;
+}) {
+    const active = state.gallery.filter(g => !g.archived).sort((a, b) => a.position - b.position);
+    const archived = state.gallery.filter(g => g.archived).sort((a, b) => a.position - b.position);
+    const recordAudit = (s: DemoState, action: string, record: GalleryProject, before?: string, after?: string) => s.audit.unshift({ id: uid("AUD", s.audit), time: now(), actor: "Dana Ruiz", workspace: "Gallery", action, record: record.id, before, after });
+    const move = (id: string, direction: -1 | 1) => mutate(s => {
+        const ordered = s.gallery.filter(g => !g.archived).sort((a, b) => a.position - b.position);
+        const index = ordered.findIndex(g => g.id === id);
+        const target = ordered[index + direction];
+        const current = ordered[index];
+        if (!current || !target) return;
+        [current.position, target.position] = [target.position, current.position];
+        recordAudit(s, "Reordered gallery examples", current, String(index + 1), String(index + direction + 1));
+    }, "Gallery order updated on the public site.");
+    const togglePublished = (id: string) => mutate(s => {
+        const record = s.gallery.find(g => g.id === id)!;
+        const before = record.published;
+        record.published = !record.published;
+        recordAudit(s, record.published ? "Published gallery example" : "Hid gallery example", record, String(before), String(record.published));
+    }, "Gallery visibility updated.");
+    const toggleFeatured = (id: string) => mutate(s => {
+        const record = s.gallery.find(g => g.id === id)!;
+        const before = record.featured;
+        record.featured = !record.featured;
+        recordAudit(s, record.featured ? "Featured gallery example" : "Removed gallery feature", record, String(before), String(record.featured));
+    }, "Homepage feature selection updated.");
+    const archive = (id: string) => mutate(s => {
+        const record = s.gallery.find(g => g.id === id)!;
+        record.archived = true;
+        record.published = false;
+        recordAudit(s, "Archived gallery example", record, "Active", "Archived");
+    }, "Gallery example archived; its history is preserved.");
+    const restore = (id: string) => mutate(s => {
+        const record = s.gallery.find(g => g.id === id)!;
+        record.archived = false;
+        record.published = false;
+        record.position = Math.max(0, ...s.gallery.filter(g => !g.archived).map(g => g.position)) + 1;
+        recordAudit(s, "Restored gallery example", record, "Archived", "Hidden draft");
+    }, "Gallery example restored as a hidden draft.");
+    return <Workspace title="Gallery management" intro="Every public example comes from this list. Review the pair, assign it correctly, then choose where it appears." action="+ Add gallery example" onAction={() => setModal({ type: "gallery" })} disabled={!allowed("Gallery", "Create")}><div className="gallery-admin-summary"><span><b>{active.length}</b> active examples</span><span><b>{active.filter(g => g.published).length}</b> published</span><span><b>{active.filter(g => g.featured).length}</b> featured</span><span><b>{archived.length}</b> archived</span></div><div className="admin-gallery admin-gallery-v4">{active.map((g, i) => <article key={g.id}><div className="admin-gallery-pair"><img src={g.beforeImage || g.image} alt={`${g.title} before preview`}/><img src={g.afterImage || g.image} alt={`${g.title} after preview`}/><span>Before</span><span>After</span></div><div className="admin-gallery-copy"><div className="gallery-status-row"><span className={g.published ? "status published" : "status"}>{g.published ? "Published" : "Hidden draft"}</span>{g.featured && <span className="status featured">Featured</span>}</div><small>{g.service} · {g.vehicleType}</small><h3>{g.title}</h3><p>{g.description}</p></div><div className="admin-gallery-actions"><button disabled={!allowed("Gallery", "Edit")} onClick={() => setModal({ type: "gallery", id: g.id })}>Edit & preview</button><button disabled={!allowed("Gallery", "Edit") || i === 0} onClick={() => move(g.id, -1)}>Move up</button><button disabled={!allowed("Gallery", "Edit") || i === active.length - 1} onClick={() => move(g.id, 1)}>Move down</button><button disabled={!allowed("Gallery", "Edit")} onClick={() => toggleFeatured(g.id)}>{g.featured ? "Remove feature" : "Feature"}</button><button disabled={!allowed("Gallery", "Publish")} onClick={() => togglePublished(g.id)}>{g.published ? "Hide" : "Publish"}</button><button className="danger-text" disabled={!allowed("Gallery", "Archive")} onClick={() => archive(g.id)}>Archive</button></div></article>)}</div>{archived.length > 0 && <section className="archived-gallery"><div className="section-head"><div><p className="kicker">ARCHIVED EXAMPLES</p><h2>History stays available.</h2></div></div>{archived.map(g => <article key={g.id}><img src={g.afterImage || g.image} alt=""/><div><b>{g.title}</b><small>{g.service} · {g.vehicleType}</small></div><button disabled={!allowed("Gallery", "Archive")} onClick={() => restore(g.id)}>Restore as hidden draft</button></article>)}</section>}</Workspace>;
+}
 function AdminModal({ modal, close, state, mutate, nav, select, allowed, reset }: {
     modal: NonNullable<ModalState>;
     close: () => void;
@@ -743,7 +821,7 @@ function AdminModal({ modal, close, state, mutate, nav, select, allowed, reset }
     select: (t: string, r?: string) => void;
     allowed: (t: string, a?: string) => boolean;
     reset: () => void;
-}) { return <div className="modal-backdrop" onMouseDown={e => e.target === e.currentTarget && close()}><div className="modal-card" role="dialog" aria-modal="true">{modal.type === "quote" ? <QuoteEditor requestId={modal.id} state={state} mutate={mutate} close={close} nav={nav}/> : modal.type === "message" ? <MessageEditor modal={modal} state={state} mutate={mutate} close={close}/> : modal.type === "appointment" ? <AppointmentEditorV3 id={modal.id} state={state} mutate={mutate} close={close} select={select}/> : modal.type === "customer" ? <CustomerEditor state={state} mutate={mutate} close={close}/> : modal.type === "gallery" ? <GalleryEditor id={modal.id} state={state} mutate={mutate} close={close}/> : modal.type === "service" ? <ServiceEditor id={modal.id} state={state} mutate={mutate} close={close}/> : modal.type === "permissions" ? <PermissionEditor id={modal.id!} state={state} mutate={mutate} close={close}/> : <ConfirmReset close={close} reset={reset}/>}</div></div>; }
+}) { return <div className="modal-backdrop" onMouseDown={e => e.target === e.currentTarget && close()}><div className="modal-card" role="dialog" aria-modal="true">{modal.type === "quote" ? <QuoteEditor requestId={modal.id} state={state} mutate={mutate} close={close} nav={nav}/> : modal.type === "message" ? <MessageEditor modal={modal} state={state} mutate={mutate} close={close}/> : modal.type === "appointment" ? <AppointmentEditorV3 id={modal.id} state={state} mutate={mutate} close={close} select={select}/> : modal.type === "customer" ? <CustomerEditor state={state} mutate={mutate} close={close}/> : modal.type === "gallery" ? <GalleryEditor id={modal.id} state={state} mutate={mutate} close={close} canEdit={allowed("Gallery", "Edit")} canPublish={allowed("Gallery", "Publish")}/> : modal.type === "service" ? <ServiceEditor id={modal.id} state={state} mutate={mutate} close={close}/> : modal.type === "permissions" ? <PermissionEditor id={modal.id!} state={state} mutate={mutate} close={close}/> : <ConfirmReset close={close} reset={reset}/>}</div></div>; }
 function ModalHead({ title, body, close }: {
     title: string;
     body: string;
@@ -855,21 +933,63 @@ function CustomerEditor({ state, mutate, close }: {
 }) { const [name, setName] = useState("Taylor Morgan"); const [email, setEmail] = useState("taylor@example.test"); const [phone, setPhone] = useState("(555) 014-2048"); const [year, setYear] = useState("2024"); const [make, setMake] = useState("Aster"); const [model, setModel] = useState("Nova"); const save = () => { mutate(s => { const duplicate = s.customers.find(c => c.email === email); const cid = duplicate?.id || uid("cus", s.customers); if (!duplicate)
     s.customers.push({ id: cid, name, email, phone, notes: "Created in this demo session." }); if (!s.vehicles.some(v => v.customerId === cid && v.year === year && v.make === make && v.model === model))
     s.vehicles.push({ id: uid("veh", s.vehicles), customerId: cid, year, make, model, color: "Graphite", details: "Added with customer record" }); s.audit.unshift({ id: uid("AUD", s.audit), time: now(), actor: "Dana Ruiz", workspace: "Customers", action: duplicate ? "Linked vehicle to existing customer" : "Created customer and vehicle", record: cid }); }, "Customer and vehicle saved without duplicate customer records."); close(); }; return <><ModalHead title="Add customer & vehicle" body="One customer may own multiple vehicles; the email check prevents an obvious duplicate." close={close}/><div className="modal-body"><div className="form-grid"><label>Name<input value={name} onChange={e => setName(e.target.value)}/></label><label>Email<input type="email" value={email} onChange={e => setEmail(e.target.value)}/></label><label>Phone<input value={phone} onChange={e => setPhone(e.target.value)}/></label><span /><label>Vehicle year<input value={year} onChange={e => setYear(e.target.value)}/></label><label>Make<input value={make} onChange={e => setMake(e.target.value)}/></label><label>Model<input value={model} onChange={e => setModel(e.target.value)}/></label></div></div><footer className="modal-actions"><button className="btn secondary" onClick={close}>Cancel</button><button className="btn" onClick={save}>Save customer & vehicle</button></footer></>; }
-function GalleryEditor({ id, state, mutate, close }: {
+function GalleryEditor({ id, state, mutate, close, canEdit, canPublish }: {
     id?: string;
     state: DemoState;
     mutate: (fn: (s: DemoState) => void, m?: string) => void;
     close: () => void;
-}) { const old = state.gallery.find(g => g.id === id); const [title, setTitle] = useState(old?.title || "New finish study"); const [service, setService] = useState(old?.service || "Window Tint"); const [vehicle, setVehicle] = useState(old?.vehicleType || "Sedan"); const [description, setDescription] = useState(old?.description || "A fictional before-and-after result."); const [image, setImage] = useState(old?.image || "/gallery-window-tint-v2.png"); const [crop, setCrop] = useState(old?.crop || 50); const [published, setPublished] = useState(old?.published || false); const [error, setError] = useState(""); const upload = async (e: ChangeEvent<HTMLInputElement>) => { const f = e.target.files?.[0]; if (!f)
-    return; if (!["image/jpeg", "image/png", "image/webp"].includes(f.type) || f.size > 2000000) {
-    setError("Use JPEG, PNG, or WebP up to 2 MB.");
-    return;
-} const data = await new Promise<string>(resolve => { const r = new FileReader(); r.onload = () => resolve(String(r.result)); r.readAsDataURL(f); }); setImage(data); setError(""); }; const save = () => { mutate(s => { if (old) {
-    Object.assign(s.gallery.find(g => g.id === old.id)!, { title, service, vehicleType: vehicle, description, image, crop, published });
+    canEdit: boolean;
+    canPublish: boolean;
+}) {
+    const old = state.gallery.find(g => g.id === id);
+    const starterBefore = old?.beforeImage || "/gallery-window-tint-before-v3.jpg";
+    const starterAfter = old?.afterImage || old?.image || "/gallery-window-tint-after-v3.jpg";
+    const [title, setTitle] = useState(old?.title || "New finish study");
+    const [service, setService] = useState(old?.service || "Window Tint");
+    const [vehicle, setVehicle] = useState(old?.vehicleType || "Sedan");
+    const [description, setDescription] = useState(old?.description || "A fictional before-and-after result.");
+    const [beforeImage, setBeforeImage] = useState(starterBefore);
+    const [afterImage, setAfterImage] = useState(starterAfter);
+    const [published, setPublished] = useState(old?.published ?? false);
+    const [featured, setFeatured] = useState(old?.featured ?? false);
+    const [error, setError] = useState("");
+    const [progress, setProgress] = useState("");
+    const uploadedBytes = state.gallery.filter(g => g.id !== old?.id).reduce((sum, g) => sum + (g.beforeImage?.startsWith("data:") ? g.beforeImage.length : 0) + (g.afterImage?.startsWith("data:") ? g.afterImage.length : 0), 0);
+    const upload = async (side: "before" | "after", file?: File) => {
+        if (!file) return;
+        setError("");
+        setProgress(`Optimizing ${side} photo…`);
+        try {
+            const photo = await optimizePhoto(file, side === "before" ? "Before service" : "Completed work");
+            const other = side === "before" ? afterImage : beforeImage;
+            const otherBytes = other.startsWith("data:") ? other.length : 0;
+            if (uploadedBytes + otherBytes + photo.data.length > SESSION_PHOTO_BUDGET) throw new Error("These optimized gallery photos would exceed this browser session’s safe storage budget. Use smaller images or replace another uploaded pair.");
+            if (side === "before") setBeforeImage(photo.data); else setAfterImage(photo.data);
+            setProgress(`${side === "before" ? "Before" : "After"} photo optimized: ${Math.round((photo.originalBytes || 0) / 1024)} KB → ${Math.round((photo.optimizedBytes || 0) / 1024)} KB.`);
+        }
+        catch (e) { setError(e instanceof Error ? e.message : "That photo could not be prepared."); setProgress(""); }
+    };
+    const save = () => {
+        if (!canEdit || !title.trim() || !beforeImage || !afterImage) { setError("Add a title plus both comparison photos before saving."); return; }
+        mutate(s => {
+            const beforeSummary = old ? `${old.service} · ${old.vehicleType} · ${old.published ? "Published" : "Hidden"}` : undefined;
+            let record: GalleryProject;
+            if (old) {
+                record = s.gallery.find(g => g.id === old.id)!;
+                Object.assign(record, { title: title.trim(), service, vehicleType: vehicle, description: description.trim(), image: afterImage, beforeImage, afterImage, published: canPublish ? published : old.published, featured, crop: 50 });
+            }
+            else {
+                record = { id: uid("gal", s.gallery), title: title.trim(), service, vehicleType: vehicle, description: description.trim(), image: afterImage, beforeImage, afterImage, published: canPublish ? published : false, featured, archived: false, position: Math.max(0, ...s.gallery.map(g => g.position)) + 1, crop: 50 };
+                s.gallery.push(record);
+            }
+            s.audit.unshift({ id: uid("AUD", s.audit), time: now(), actor: "Dana Ruiz", workspace: "Gallery", action: old ? "Updated gallery example and photo pair" : "Created gallery example", record: record.id, before: beforeSummary, after: `${record.service} · ${record.vehicleType} · ${record.published ? "Published" : "Hidden"}` });
+        }, published && canPublish ? "Gallery example saved and published." : "Gallery example saved as a hidden draft.");
+        close();
+    };
+    const preview: GalleryProject = { id: "preview", title, service, vehicleType: vehicle, description, image: afterImage, beforeImage, afterImage, published, featured, archived: false, position: 0, crop: 50 };
+    const accept = "image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif";
+    return <><ModalHead title={old ? `Edit ${old.title}` : "Add gallery example"} body="Add one before photo and one after photo, check the comparison, then choose whether it is ready for the public gallery." close={close}/><div className="modal-body gallery-editor gallery-editor-v4"><BAStage project={preview}/><div className="gallery-upload-grid"><section><div className="upload-preview"><img src={beforeImage} alt="Before photo preview"/><span>Before service</span></div><div className="upload-actions"><label className="btn secondary">Choose before photo<input type="file" accept={accept} disabled={!canEdit} onChange={e => upload("before", e.target.files?.[0])}/></label><label className="text-button">Use camera<input type="file" accept={accept} capture="environment" disabled={!canEdit} onChange={e => upload("before", e.target.files?.[0])}/></label></div></section><section><div className="upload-preview"><img src={afterImage} alt="After photo preview"/><span>Completed work</span></div><div className="upload-actions"><label className="btn secondary">Choose after photo<input type="file" accept={accept} disabled={!canEdit} onChange={e => upload("after", e.target.files?.[0])}/></label><label className="text-button">Use camera<input type="file" accept={accept} capture="environment" disabled={!canEdit} onChange={e => upload("after", e.target.files?.[0])}/></label></div></section></div><p className="upload-guidance">JPEG, PNG, WebP, or browser-decodable HEIC/HEIF · up to 15 MB per original · optimized before session storage.</p>{progress && <p className="upload-progress" role="status">{progress}</p>}{error && <p className="error" role="alert">{error}</p>}<div className="form-grid"><label>Title<input value={title} disabled={!canEdit} onChange={e => setTitle(e.target.value)}/></label><label>Service<select value={service} disabled={!canEdit} onChange={e => setService(e.target.value)}>{["Window Tint", "Interior Detailing", "Exterior Detailing", "Ceramic Coating", "Paint Correction", "Paint Protection Film", "Interior Restoration"].map(x => <option key={x}>{x}</option>)}</select></label><label>Vehicle type<select value={vehicle} disabled={!canEdit} onChange={e => setVehicle(e.target.value)}><option>Sedan</option><option>Coupe</option><option>SUV</option><option>Crossover</option><option>Classic Coupe</option></select></label><label>Description<textarea rows={3} value={description} disabled={!canEdit} onChange={e => setDescription(e.target.value)}/></label></div><div className="gallery-publish-controls"><label className="check"><input type="checkbox" checked={featured} disabled={!canEdit} onChange={e => setFeatured(e.target.checked)}/>Feature this example where gallery work appears</label><label className="check"><input type="checkbox" checked={published} disabled={!canPublish} onChange={e => setPublished(e.target.checked)}/>Publish on the public gallery</label></div><button className="sample-link" onClick={() => { setBeforeImage(starterBefore); setAfterImage(starterAfter); setError(""); setProgress("Original comparison restored in this editor."); }}>Restore this example’s original photos</button></div><footer className="modal-actions"><button className="btn secondary" onClick={close}>Cancel</button><button className="btn" disabled={!canEdit || !title.trim() || !beforeImage || !afterImage} onClick={save}>Save gallery example</button></footer></>;
 }
-else {
-    s.gallery.push({ id: uid("gal", s.gallery), title, service, vehicleType: vehicle, description, image, published, featured: false, archived: false, position: s.gallery.length, crop });
-} s.audit.unshift({ id: uid("AUD", s.audit), time: now(), actor: "Dana Ruiz", workspace: "Gallery", action: old ? "Updated gallery example" : "Created gallery example", record: old?.id || title, after: published ? "Published" : "Hidden" }); }, "Gallery example saved."); close(); }; return <><ModalHead title={old ? `Edit ${old.title}` : "Add gallery example"} body="Upload a paired before/after diptych, validate it, adjust the crop, and preview before publishing." close={close}/><div className="modal-body gallery-editor"><BAStage project={{ id: "preview", title, service, vehicleType: vehicle, description, image, published, featured: false, archived: false, position: 0, crop }}/><div className="form-grid"><label>Title<input value={title} onChange={e => setTitle(e.target.value)}/></label><label>Service<select value={service} onChange={e => setService(e.target.value)}>{["Window Tint", "Interior Detailing", "Exterior Detailing", "Ceramic Coating", "Paint Correction", "Paint Protection Film", "Interior Restoration"].map(x => <option key={x}>{x}</option>)}</select></label><label>Vehicle type<select value={vehicle} onChange={e => setVehicle(e.target.value)}><option>Sedan</option><option>Coupe</option><option>SUV</option><option>Crossover</option><option>Truck</option><option>Classic Coupe</option></select></label><label>Before/after image<input type="file" accept="image/jpeg,image/png,image/webp" onChange={upload}/></label><label>Description<textarea rows={3} value={description} onChange={e => setDescription(e.target.value)}/></label><label>Crop / position<input type="range" min="0" max="100" value={crop} onChange={e => setCrop(Number(e.target.value))}/></label></div>{error && <p className="error">{error}</p>}<button className="sample-link" onClick={() => { setImage(old?.image || "/gallery-window-tint-v2.png"); setCrop(50); }}>Restore original image position</button><label className="check"><input type="checkbox" checked={published} onChange={e => setPublished(e.target.checked)}/>Publish on the public gallery</label></div><footer className="modal-actions"><button className="btn secondary" onClick={close}>Cancel</button><button className="btn" onClick={save}>Save example</button></footer></>; }
 function ServiceEditor({ id, state, mutate, close }: {
     id?: string;
     state: DemoState;

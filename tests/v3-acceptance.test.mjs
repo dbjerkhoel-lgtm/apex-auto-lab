@@ -61,7 +61,7 @@ test("schedule and job workflows include required controls and gates", () => {
 });
 
 test("reset and visitor isolation remain session-local", () => {
-  assert.match(source, /sessionStorage\.getItem\("apex-demo-state-v3"\)/);
-  assert.match(source, /sessionStorage\.removeItem\("apex-demo-state-v3"\)/);
+  assert.match(source, /sessionStorage\.getItem\("apex-demo-state-v4"\)/);
+  assert.match(source, /sessionStorage\.removeItem\("apex-demo-state-v4"\)/);
   assert.doesNotMatch(source, /fetch\([^)]*upload/i);
 });
