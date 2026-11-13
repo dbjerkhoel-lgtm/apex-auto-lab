@@ -1,0 +1,476 @@
+APEX AUTO LAB — CREATIVE REVIEW
+Preview and copy review only. Production deployment is not authorized or performed.
+Preview address: http://127.0.0.1:5180
+Local launch command: npm run dev -- --port 5180
+The owned preview server may be stopped at task teardown; the address is available while that command is running from the project checkout.
+Production baseline: Sites Version 15
+Baseline commit: 94ad48dc7f637d17b3d83e2073253bcd6127c07b
+
+PHASE 0 — WHAT THE CURRENT SOURCE ACTUALLY CONTAINS
+
+Evidence and limits
+The Sites project and repository source were checked against the version and commit above. The audit used the actual app/site-app-v2.tsx route renderer, its seeded content, shared styles, and public HTTP responses. All 16 representative public URLs returned HTTP 200 and the fictional disclosure. However, initial server HTML renders Home on each route; client hydration then selects the actual path. HTTP checks therefore establish reachability and disclosure presence, not a successful visual walkthrough. Local browser use is disabled in Work settings. A browser walk of every page, desktop screenshots, and 390px mobile checks remain unverified. No claim of clean rendering is made in this report.
+
+Page inventory
+/ — Home: cinematic vehicle hero; compact service selector; two featured gallery examples; four-part process; estimate call to action.
+/services — six service cards with current service-price strings and links to service, package, and estimate pages.
+/services/window-tint — Window Tint.
+/services/interior-exterior-detailing — Interior & Exterior Detailing.
+/services/ceramic-coating — Ceramic Coating.
+/services/paint-protection-film — Paint Protection Film.
+/services/paint-correction — Paint Correction.
+/services/interior-restoration — Interior Restoration.
+Each service page contains its image, overview, three benefits, two packages, related gallery examples, FAQ, and estimate call to action.
+/packages — service and vehicle selectors, two package cards for the selected service, four optional-service checkboxes, selected-plan summary, estimate link. There is no calculated price total.
+/estimate — Vehicle, Services, Photos, Timing, Contact, Review, Done. Services, packages, and add-ons are chosen within Services; Photos is a separate step. No calculated total exists. Add-ons have names but no prices.
+/gallery — twelve published fictional before/after examples; service and vehicle filters; comparison controls; project captions; related service, package, and estimate links.
+/about — one hero and one studio image/editorial block; exact original copy below.
+/contact — fictional shop contact/hours and a demonstration inquiry form.
+/track — fictional job/request tracking, with seeded APEX-J-2048 example.
+/quote/[id] — customer-facing fictional quote review; representative audit URL /quote/APEX-Q-1047.
+/invoice/[id] — fictional invoice and simulated payments; representative audit URL /invoice/APEX-I-2048.
+/admin — separate Owner Command Center, outside the creative work. It is not a public marketing page.
+
+Exact original About copy, in page order
+ABOUT APEX
+Craft is a system, not a slogan.
+APEX AUTO LAB is a fictional premium automotive studio created to demonstrate a complete connected service experience.
+OUR MISSION
+Make expert vehicle care understandable, accountable, and beautifully documented.
+APEX AUTO LAB is a HITS-owned portfolio demonstration. It shows how a premium public website can remain simple while a connected owner platform manages the operational detail behind it.
+Build an estimate
+
+The About page also includes image alternative text: Fictional APEX detailing studio.
+It inherits the global demonstration disclosure, navigation, and footer. It has no fuller fictional shop story, history, or team narrative.
+
+FAQ findings
+All six service pages call the same FAQ component. They repeat the following three questions and answers verbatim:
+
+How is final pricing confirmed?
+We review the vehicle, desired outcome, and sample or uploaded photos. Condition-led work remains a custom quote until inspection.
+
+How long will the service take?
+Timing depends on condition and package. The approved quote and confirmed appointment keep planned duration clear.
+
+What should I do before drop-off?
+Remove personal items and tell us about sensitive areas or prior repairs. Condition is documented at check-in.
+
+The shared FAQ heading is “Before the keys change hands.” and its label is “COMMON QUESTIONS”.
+
+Reviews/testimonials
+There are no testimonial sections, review records, ratings, or customer-review widgets in the production source. Quote review and quality-check language refer to operational workflows, not testimonials.
+
+Generic and repeated copy
+All eighteen service benefit explanations repeat: “Specified around your vehicle, condition, and daily use.” Benefit headings themselves are different per service.
+All service pages share the section headings “Protection with a purpose.”, “Choose a starting point.”, and “Related finish studies.”, plus “Have a specific finish in mind?” as the final call to action. These useful structural headings remain; the generic explanatory copy and FAQs receive the service-specific writing below.
+The original About paragraph explains the connected platform rather than the imagined shop. It is expanded into a fictional craft story.
+Home repeatedly emphasizes connected records and handoffs. The revision gives the shop’s visible work more space while retaining the existing customer journey.
+The original twelve gallery captions describe finish improvements, but none names a fictional make/model. They receive specific vehicle-and-work captions below. No images, example count, filters, or project order change.
+
+Disclosure findings
+The global bar says:
+HANDS IN THE SMOKE · INTERACTIVE DEMONSTRATION
+All people, vehicles, prices, messages, and transactions are fictional.
+
+The footer says:
+Fictional HITS-owned portfolio and sales demonstration. No real customer data or manufacturer affiliation.
+
+Existing mobile CSS hides the second line of the demonstration bar at widths below 680px. The creative CSS restores that line and lets both lines wrap, keeping the explicit fictional disclosure visible on public pages. The Owner Command Center’s existing navigation/disclosure behavior is untouched.
+
+Pricing model and boundaries
+All twenty-four literal price/priceMode fields are identical to the baseline, including every “From” price, range, “Inspection required”, and “Custom quote” string. All twelve package records retain their IDs, names, prices, and feature lists. No add-on prices, totals, taxes, calculation, or pricing logic are added to either builder.
+Operational quotes, invoices, transactions, vehicles, customer records, and dashboard figures remain their separate fictional demonstration records. No attempt is made to reconcile those samples with public service starting prices.
+
+PHASE 1 — PAGE-BY-PAGE CHANGES AND VERBATIM COPY
+
+Visual approach
+Home, Services, service details, Packages, Gallery, About, and Contact receive scoped public-presentation styles: layered graphite surfaces, the existing blue accent family, clearer headline scale, more deliberate section spacing, restrained image saturation, defined image frames, readable pale text, and stronger selected-package/gallery states. The hero keeps its existing image and headline. Existing gallery images and before/after framing are retained. Mobile rules simplify columns, preserve touch targets, and restore the fictional disclosure. Estimate keeps its existing form layout; only its introductory heading and paragraph change. Track, Quote, Invoice, Admin, routing, and guided-tour behavior are unchanged.
+
+Home
+The hero supporting paragraph is rewritten. The introduction, service-selector heading, featured-work heading, process heading, and final call to action are rewritten. Featured-work captions now show the same specific project descriptions as Gallery. Three explicitly fictional testimonials are added as static editorial content; no ratings, review submission, or other feature is introduced.
+
+Hero headline retained:
+YOUR VEHICLE. OUR STANDARD.
+
+New hero supporting paragraph:
+Clearer glass. Sharper reflections. A cabin that feels like yours again. Thoughtful protection and finish work, shaped around the vehicle you drive.
+
+Introduction heading:
+The finish is only the beginning.
+
+Introduction paragraph:
+A crisp reflection matters. So does the way the glass meets its edge and the way a seat feels after a careful clean. We plan the work around those details, whether you arrive in a daily driver or a weekend coupe.
+
+Service-selector heading:
+What would you like to refine?
+
+Featured-work heading:
+Small details. Visible differences.
+
+Process heading:
+From first look to final inspection.
+
+Final call-to-action heading:
+Bring a goal. We’ll shape the service plan.
+
+New testimonial section label:
+FICTIONAL CUSTOMER VOICES
+
+New testimonial section heading:
+The details they came for.
+
+New testimonial section disclosure:
+Invented testimonials for this showcase. These are not real reviews or verified customer experiences.
+
+Label on every testimonial:
+FICTIONAL TESTIMONIAL
+
+Ellis Rowan
+Fictional Orion Vale sedan · Window Tint
+I came in thinking only about the shade. The conversation about glass coverage and how I use the cabin made the choice feel considered.
+
+Maren Hollis
+Fictional Aster Crest crossover · Detailing
+The cabin looked cared for, not dressed up. The clean seams and natural finish were the details I noticed when I got back in.
+
+Sage Linden
+Fictional Aster Meridian coupe · Paint Correction
+Being shown which marks would remain mattered as much as seeing the clearer reflections. I knew what the plan was trying to achieve.
+
+Services index
+The index introduction is rewritten; six card summaries use the service copy listed below. Stronger image frames, headline spacing, and distinct graphite cards improve the service hierarchy. Prices and links are unchanged.
+
+New heading:
+A purpose for every pass.
+
+New introductory paragraph:
+Cool the cabin, recover a tired finish, or protect the panels that take the hits. Start with the part of your vehicle you want to care for.
+
+Service details — all new writing
+The short summary is shared with Home’s selector and the Services index. Overview, benefit explanations, and three FAQ pairs are unique to each service. Existing benefit headings are included below for context and are unchanged. Existing package descriptions and price strings are unchanged.
+
+Window Tint
+
+Short summary:
+A quieter view of the road, with glass coverage and film shade chosen together.
+
+Overview:
+A good tint installation starts with the cabin: where the sun lands, how the vehicle is used, and which glass needs attention. In this fictional studio, film selection comes before a careful cut, clean preparation, and an edge-by-edge inspection.
+
+Heat and glare control
+Film options are compared around cabin comfort and the glare you notice on everyday drives.
+
+UV protection
+UV-filtering film adds a protective layer at the glass; the specification depends on the film selected.
+
+Refined privacy
+A consistent shade across the planned coverage gives the vehicle a considered profile without promising the darkest possible finish.
+
+Does darker film always mean a cooler cabin?
+Shade and heat rejection describe different properties. The fictional consultation compares film specifications and visibility alongside appearance, rather than choosing on darkness alone.
+
+Which windows are included?
+The Signature package lists side and rear glass. Complete Cabin introduces windshield and sunroof options. The final coverage would be written into the quote after reviewing the vehicle and the suitability of each glass area.
+
+What happens after the film is installed?
+The studio checks edges and visible contamination, then explains the selected film’s curing and cleaning guidance. Drying time varies with the film and conditions, so this demo does not promise a universal roll-down time.
+
+Interior & Exterior Detailing
+
+Short summary:
+Road film outside. Daily life inside. A measured reset for both.
+
+Overview:
+The seams around a seat, the lower door panels, the wheel faces: the small places tell the story. Detailing works through those areas with cleaning methods selected for the material, then turns to paint, glass, and trim for a finish that feels cared for rather than coated in shine.
+
+Deep cabin care
+Seats, touchpoints, seams, and carpets receive attention according to their material and condition.
+
+Safe exterior decontamination
+Washing and decontamination address the contamination on the surface before a protection step is considered.
+
+Finish preservation
+Trim and interior surfaces are finished with their intended texture in mind, avoiding an indiscriminate high-gloss look.
+
+How do Studio Reset and Reserve Detail differ?
+Studio Reset combines interior and exterior detailing with glass and trim care. Reserve Detail adds deeper material care, paint decontamination, and a protection finish. Vehicle condition determines the scope within those starting descriptions.
+
+Will detailing remove scratches?
+Cleaning can reveal the paint beneath road film, but it does not erase scratches in the finish. Defect reduction belongs to a separate paint-correction assessment; this demo keeps that work distinct from a detail.
+
+Can I flag pet hair or a particular stain?
+Yes. Choose the relevant optional service or describe the area in the estimate notes. Sample photos can show where the concern sits. Embedded hair and stains need inspection before the studio can set expectations.
+
+Ceramic Coating
+
+Short summary:
+The gloss comes from the preparation. The coating helps you look after it.
+
+Overview:
+A coating should preserve a finish worth seeing. The APEX demonstration pairs preparation and refinement with a selected coating, then considers the cure and the care that follow. The aim is a surface that sheds water more readily and rewards a thoughtful wash routine.
+
+Hydrophobic protection
+A prepared, coated surface encourages water to bead and release; regular cleaning still matters.
+
+Deeper gloss
+Refinement before application improves reflection clarity instead of asking the coating to hide defects.
+
+Simpler maintenance
+Care guidance explains washing and contamination removal so the finish stays easier to maintain.
+
+Does a ceramic coating replace paint correction?
+No. A coating follows surface preparation; it is not a repair for swirls or scratches. The fictional inspection decides whether the included refinement is suitable or whether correction needs its own scope.
+
+What changes between the two coating packages?
+3-Year Studio lists one-step refinement, paint coating, and a care review. 5-Year Reserve lists multi-stage preparation, paint and wheel-face coverage, and an annual inspection. These are illustrative package names and descriptions, not a product warranty.
+
+Is a coated vehicle maintenance-free?
+No. Road film, mineral deposits, and contamination still need appropriate cleaning. The handover would cover the selected coating’s cure guidance and a wash routine; coating does not make paint immune to chips or careless washing.
+
+Paint Protection Film
+
+Short summary:
+Clear protection for the leading edges, low panels, and miles ahead.
+
+Overview:
+Film coverage begins with a map of the vehicle’s exposed surfaces. Front panels, mirrors, and rocker areas face different wear, and each curve affects the installation. APEX presents coverage options around those details, with seam placement and practical edge treatment included in the discussion.
+
+Rock-chip defense
+Coverage can focus on surfaces exposed to road debris, with the limits of the chosen film explained.
+
+Self-healing surface
+Selected film may soften the appearance of fine surface marks under appropriate conditions; deeper damage remains a different matter.
+
+Wrapped edges where practical
+Panel geometry, access, and existing finish determine where an edge can be wrapped and where a visible termination is necessary.
+
+Why does film work require an inspection?
+Coverage area, panel shape, access, and the condition of the existing finish affect the installation. The studio needs to review those details before quoting; the demo deliberately leaves this service unpriced until that review.
+
+How do Track Pack and Full Body compare?
+Track Pack lists the full front, mirrors, and rocker impact zones. Full Body extends the plan to complete painted surfaces. A final coverage map would identify the actual panels, edge treatments, and any exclusions.
+
+Will every film edge be invisible?
+No installation should promise that. Wrapped edges are considered where practical, but seams or terminations may remain visible because of panel shape or access. Those choices belong in the coverage discussion before work begins.
+
+Paint Correction
+
+Short summary:
+Read the paint under light. Refine only as far as the finish allows.
+
+Overview:
+Swirls, haze, and isolated marks do not all need the same response. The fictional correction process begins with inspection and a test section, then chooses a polishing approach around the paint’s condition. Clearer reflections matter; preserving the finish matters just as much.
+
+Reduced swirls and haze
+A test section establishes which visible defects can be reduced with a controlled polishing approach.
+
+Improved reflection clarity
+Inspection lighting helps distinguish a sharper reflection from defects temporarily masked by residue.
+
+Foundation for protection
+A refined surface can prepare the vehicle for a separately chosen protection plan, with remaining defects explained.
+
+Why is paint correction shown as a range?
+The level of correction depends on the paint, the defects, and the safe response found in a test section. The displayed range is illustrative; it is not a promise that every finish needs the same amount of work.
+
+Will every scratch disappear?
+That is not the goal or the promise. Some marks are too deep to pursue through polishing, and previous repairs can change the approach. The assessment should identify defects that will remain before an approval is requested.
+
+When is multi-stage work appropriate?
+Multi-stage correction may suit a finish that needs more than an enhancement pass. A test section helps establish whether the extra stages offer a worthwhile, appropriate improvement rather than simply more polishing.
+
+Interior Restoration
+
+Short summary:
+Bring worn cabin surfaces back into balance, without erasing their character.
+
+Overview:
+Restoration starts by separating dirt from wear. A tired bolster, a persistent stain, and dulled trim each need a different assessment. This fictional service considers cleaning, targeted restoration, and preservation around the original material, with a clear account of what can and cannot be improved.
+
+Leather rejuvenation
+Leather condition is assessed before selecting cleaning and care, with existing wear recorded rather than hidden by a temporary sheen.
+
+Stain and odor treatment
+Stain and odor concerns are traced to the affected area so expectations reflect the source and material.
+
+Trim revival
+Trim receives a targeted plan that respects texture and age instead of applying one finish throughout the cabin.
+
+How is restoration different from an interior detail?
+A detail focuses on cleaning and presentation. Restoration considers specific wear, staining, and material deterioration that cleaning alone may not resolve. The inspection determines which concerns fit a targeted restoration plan.
+
+Can every worn surface be restored?
+No. Tears, missing material, delamination, or deep damage may need specialist repair or replacement beyond this service. The fictional assessment sets those limits before any scope is agreed.
+
+What should I include with a restoration request?
+Describe the affected surface, how the issue developed, and any earlier cleaning or repairs. A close view and a wider cabin photo help show context. Use sample images and fictional notes in this demonstration.
+
+Fallback FAQ for an owner-created service without one of the six editorial records:
+Where should I start?
+Describe the finish you want and share sample photos. The studio can review the scope before preparing a quote.
+
+Packages
+The introduction is rewritten to explain the intentional pricing language. Card appearance, control spacing, and selected-plan styling are refined. Service choices, package choices, add-ons, counts, prices, and estimate navigation are unchanged.
+
+New heading:
+Choose the depth of the work.
+
+New introductory paragraph:
+Compare coverage and preparation, then choose a starting plan. From prices and ranges are illustrative; inspection-led work stays unpriced until its scope is reviewed.
+
+Gallery
+The introduction is rewritten. Existing twelve project titles and photo pairs remain. Each project receives the specific caption below; the same caption appears in related public gallery presentations and the owner’s existing gallery record. No gallery feature or interaction changes.
+
+New heading:
+Look closer at the finish.
+
+New introductory paragraph:
+Twelve fictional vehicles, from daily-driver cabins to carefully kept coupes. Compare each before-and-after pair to study the glass, paint, or materials being worked on.
+
+Cooler cabin study:
+Fictional Orion Vale sedan — ceramic window tint refines the side-glass shade and rear profile.
+
+Quiet cabin profile:
+Fictional Northstar Ridge SUV — ceramic tint brings a consistent shade to the cabin glass.
+
+Cabin reset:
+Fictional Northstar Ridge SUV — an interior detail resets seat surfaces, carpets, and cabin touchpoints.
+
+Daily-driver cabin reset:
+Fictional Aster Vale sedan — interior detailing lifts daily-use buildup from seats and trim.
+
+Silver finish reset:
+Fictional Orion Vale sedan in silver — exterior decontamination and finish care sharpen the reflections.
+
+Road-film recovery:
+Fictional Aster Crest crossover — exterior detailing removes road film and refines the wheel-and-body finish.
+
+Deep blue protection:
+Fictional Orion Arc coupe in deep blue — paint preparation and ceramic coating deepen the gloss.
+
+Graphite hydrophobic finish:
+Fictional Northstar Ridge SUV in graphite — ceramic coating adds a water-beading finish after preparation.
+
+Inspection-light clarity:
+Fictional Orion Arc coupe — controlled paint correction reduces the swirls visible under inspection light.
+
+Burgundy clarity study:
+Fictional Aster Meridian classic coupe in burgundy — measured polishing reduces oxidation haze.
+
+Front-end preservation:
+Fictional Aster Crest crossover — clear paint protection film covers the exposed front-end panels.
+
+Leather revival:
+Fictional Aster Meridian classic coupe — targeted leather restoration refreshes the cabin’s worn surfaces.
+
+About
+The thin page is expanded into an explicitly fictional shop story: a conversation before work, decisions by material, and a considered handover. It retains the existing studio image, mission position, estimate links, and platform attribution.
+
+New hero heading:
+For the details you live with.
+
+New hero paragraph:
+A fictional studio for people who notice the details: the edge of a film, the clarity of a reflection, the feel of a freshly restored cabin.
+
+Mission label retained:
+OUR MISSION
+
+New mission heading:
+Care for the finish. Respect the vehicle. Explain the work.
+
+New mission paragraph:
+In the APEX shop story, good work starts with a conversation and a close look. We ask what bothers you, how you use the vehicle, and what you want to preserve. The answer might be a cabin reset, a measured polish, or protection for the panels that see the most road.
+
+Chapter one label:
+A FICTIONAL SHOP STORY
+
+Chapter one heading:
+Built around the walk-around.
+
+Chapter one paragraph:
+In the APEX story, the most useful tool comes out before a polisher or a roll of film: a good question. Where does the vehicle spend its days? Which mark catches your eye every time you open the door? The studio is imagined around that conversation. A commuter’s sun-struck cabin deserves the same considered attention as a weekend coupe’s finish. The plan begins with how the vehicle is lived in, then finds the work that makes sense for it.
+
+Chapter two label:
+THE WORK BENCH
+
+Chapter two heading:
+Different surfaces. Different decisions.
+
+Chapter two paragraph:
+Glass, clear coat, leather, and trim do not respond to one universal treatment. APEX’s fictional workshop gives each material its own moment: inspect the paint under light, examine a worn seat before cleaning, consider a film edge before cutting. The same restraint runs through the service menu. Some work has a useful starting price. Some belongs within a range. Other work needs an inspection before a number would mean anything. That distinction is part of the craft.
+
+Chapter three label:
+THE HANDOVER
+
+Chapter three heading:
+Leave with the story of the work.
+
+Chapter three paragraph:
+The imagined handover is more than a last look under the studio lights. It is a chance to see what changed, understand what remains, and know how to care for the result. Notes, photos, and the agreed scope keep that conversation grounded. This showcase brings the public-facing studio and its fictional business records together so you can explore both sides of the experience, from a first service request to the work behind the counter.
+
+Final section label:
+A FICTIONAL SHOP. A WORKING DEMONSTRATION.
+
+Final section heading:
+Explore the craft. Follow the connections.
+
+Final section paragraph:
+APEX AUTO LAB is a Hands in the Smoke portfolio demonstration. This shop story, its vehicles, and its customer voices are invented. The estimate, quote, and owner experiences use fictional records so you can explore how the pieces connect.
+
+Contact
+The introduction now invites a specific vehicle concern while retaining the fictional-data instruction. Form fields, sample values, submission behavior, shop contact details, and hours are unchanged. The visual treatment receives the scoped graphite/blue presentation styles.
+
+New heading:
+Tell us what catches your eye.
+
+New introductory paragraph:
+Glare on the commute? Swirls under the garage lights? A cabin that needs a reset? Describe the goal using fictional details. No email or SMS leaves this demo.
+
+Estimate
+Only the introductory heading and paragraph change. No handlers, validation, input values, sample information, uploads, steps, timing preferences, selected services, or submission behavior changes. No totals are added.
+
+New heading:
+Start with the finish you want.
+
+New introductory paragraph:
+Tell us about the vehicle, choose the care it needs, and share a few details. Seven steps create a fictional request; the studio reviews condition and scope before confirming a quote.
+
+Track, Quote, Invoice, and Admin
+Their component source remains identical to the production baseline. Their copy was reviewed and left intact because it explains operational state, simulated records, and safe demo boundaries. Existing hero copy retained:
+
+Track label: DEMO JOB TRACKING
+Track heading: Follow every handoff.
+Track introduction: Use APEX-J-2048 for the complete example, or enter a request reference created in this session.
+
+Quote label: CUSTOMER QUOTE REVIEW
+Quote heading: A clear plan before work begins.
+Quote introduction: This customer-facing page is simulated. No signature, email, or external message is sent.
+
+Invoice label: SIMULATED INVOICE
+Invoice heading: The record after the work.
+Invoice introduction: Job completion and payment status remain separate. No real payment provider is connected.
+
+The global public disclosure remains exactly as quoted in Phase 0. HITS demonstration navigation, attribution, guided-tour controls, footer, and existing public navigation are retained. Existing custom CMS session changes are preserved; the new seed copy is visible in a fresh preview session without forcing a session reset or migration.
+
+VERIFICATION AND DELIVERY STATUS
+
+Existing automated acceptance tests: 14/14 passed.
+TypeScript: passed.
+Production build: passed locally.
+Pricing audit: twenty-four price/priceMode literal fields match the baseline exactly; all twelve package records are unchanged.
+Code-scope audit: tracker, quote, invoice, and owner workspace components are unchanged. Estimate changes are limited to its introductory heading and paragraph. No route or session-storage changes.
+Additional local audit: .sites-runtime/creative-check.cjs compared evaluated service records excluding only short/overview, all operational arrays including quotes/invoices/ledger, normalized TrackPage/QuotePage/InvoicePage/Admin/Workspace functions, and estimate/package components after neutralizing editorial copy. These checks confirmed the protected data and behavior are unchanged.
+React server rendering: succeeded for sixteen representative public routes, including the six service-detail routes with their FAQ answers asserted. This checks component rendering and content, not browser layout or hydration.
+Desktop rendering: pending; local browser use is disabled.
+390px mobile rendering: pending; local browser use is disabled.
+Public-page browser walkthrough: pending for the same reason. Source and HTTP inspection must not be described as a completed visual walkthrough.
+No production deployment, saved Sites version, Git push, DNS change, or other remote write was performed for this creative draft.
+The local preview is ready for copy review. Visual verification is still outstanding, so this report does not present the work as approved or ready for production deployment.
+
+FUNCTIONAL OBSERVATIONS — PROPOSALS ONLY, NOT BUILT
+
+1. Initial route-specific server rendering: the current server HTML starts with Home and the browser changes to the requested route after hydration. A future functional task could inspect that behavior for discovery and direct-route loading.
+2. Package-selection handoff: a future functional task could validate how a package ID in the estimate URL initializes the selected package.
+3. Submitted request detail: a future functional task could examine whether chosen packages and add-ons should be preserved explicitly in the request record.
+
+These are source observations, not claims that a browser reproduction has been completed. They are outside this creative pass and remain unchanged.
