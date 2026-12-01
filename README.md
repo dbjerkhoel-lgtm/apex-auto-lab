@@ -55,7 +55,7 @@ personal information are needed for the fictional demonstration.
 
 ```sh
 npx tsc --noEmit --incremental false
-npm run lint -- --ignore-pattern .sites-runtime --ignore-pattern .wrangler
+npm run lint -- --ignore-pattern .sites-runtime --ignore-pattern .wrangler --ignore-pattern outputs
 node --test tests/*.test.mjs
 npm run build
 ```
