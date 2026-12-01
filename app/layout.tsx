@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./after-hours.css"; // Public studio atmosphere and thumb-sized estimate controls.
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./site-metadata";
 import { HitsDemoNav } from "../components/hits-demo-nav";
 import { GuidedDemoTour } from "../components/guided-demo-tour";

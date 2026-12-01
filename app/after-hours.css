@@ -1,0 +1,293 @@
+/* APEX / AFTER HOURS — visual layer only. Mobile is the default composition. */
+.app:not(.admin-app){background:#070b0f}
+.apex-editorial,.apex-estimate{--night:#070b0f;--light:#efeee9;--muted:#9aa8b7;--edge:#ffffff20;color:var(--light);background:var(--night)}
+.apex-editorial :is(h1,h2,h3),.apex-estimate :is(h1,h2){font-weight:750;letter-spacing:-.055em}
+.apex-editorial .wrap,.apex-estimate .wrap{width:calc(100% - 40px);max-width:1280px}
+.apex-editorial .section{padding-block:72px}
+.apex-editorial .kicker,.apex-estimate .kicker{font-size:10px;letter-spacing:.2em;color:#8fc3ff;line-height:1.6}
+.apex-editorial .btn,.apex-estimate .btn{min-height:52px;padding:14px 22px;border-radius:0;font-size:11px;letter-spacing:.09em;background:#2d8cff;color:#06101c;border-color:#2d8cff;box-shadow:0 0 25px #2d8cff15;font-weight:800;transform:none}
+.apex-editorial .btn.secondary,.apex-editorial .btn.ghost,.apex-estimate .btn.secondary{background:transparent;border-color:#8293a466;color:#e4ebf3;box-shadow:none}
+.apex-editorial .btn.light{background:#e6e8e8;border-color:#e6e8e8;color:#101820}
+.apex-editorial .text-link{font-size:11px;letter-spacing:.1em;color:#a6cfff;display:inline-flex;align-items:center;min-height:44px;gap:15px}
+.apex-editorial .text-link:after{content:'↗';font-size:18px;color:#2d8cff}
+.apex-editorial :is(a,button,input,select,summary):focus-visible,.apex-estimate :is(a,button,input,select,textarea):focus-visible{outline:2px solid #8dc3ff;outline-offset:4px}
+
+/* The room: headlights, inspection strips, and a reflective floor. */
+.apex-editorial .hero{isolation:isolate;height:640px;min-height:0;background:#05090d;border-bottom:1px solid #6687a440;overflow:hidden}
+.studio-hero-image{position:absolute;inset:0;z-index:-2;display:block}
+.studio-hero-image img{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.apex-editorial .hero-shade{z-index:-1;background:linear-gradient(0deg,#070b0f 0%,#070b0fbd 13%,transparent 39%,transparent 70%,#05090d50)}
+.apex-editorial .hero:after{content:'';position:absolute;bottom:0;left:8%;right:8%;height:1px;background:#68afff;box-shadow:0 0 40px 5px #2d8cff88;pointer-events:none}
+.apex-editorial .hero-copy{position:absolute;inset:28px 20px 25px;transform:none;width:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;align-content:start}
+.apex-editorial .hero-copy .eyebrow{font-size:9px;letter-spacing:.16em;color:#b7c7da;margin-bottom:15px}
+.apex-editorial .hero-copy h1{font-size:clamp(36px,11.2vw,60px);line-height:.96;letter-spacing:-.065em;margin:0;max-width:600px;text-wrap:nowrap}
+.apex-editorial .hero-copy h1 span:last-child{color:#e1e6ec}
+.apex-editorial .hero-copy>p:not(.eyebrow){grid-row:4;font-size:12px;line-height:1.65;max-width:450px;color:#b6c1ce;margin:0 0 18px;text-shadow:0 2px 12px #000}
+.apex-editorial .hero-copy .actions{grid-row:5;display:grid;grid-template-columns:1.1fr 1fr;gap:10px}
+.apex-editorial .hero-copy .btn{font-size:9px;padding:12px 10px;min-height:49px}
+.apex-editorial .hero-index{display:none}
+.apex-editorial .intro{grid-template-columns:1fr;gap:24px;padding-block:68px;background:radial-gradient(ellipse at 0 40%,#12315336,transparent 70%)}
+.apex-editorial .intro h2{font-size:42px;line-height:1.06;max-width:700px}
+.apex-editorial .intro>p:nth-of-type(2){font-size:15px;line-height:1.9;color:#a7b4c3;max-width:540px}
+.apex-editorial .statline{margin-top:10px;gap:10px;border-color:#ffffff25;max-width:none}
+.apex-editorial .statline span{font-size:9px;letter-spacing:.14em;gap:8px}
+.apex-editorial .statline b{color:#4c9bff;font-size:11px}
+.apex-editorial .section-head{margin-bottom:30px}
+.apex-editorial .section-head h2{font-size:40px;line-height:1.05;max-width:750px}
+.apex-editorial .section-head>p{font-size:14px;line-height:1.8;color:#a7b4c2}
+.apex-editorial .selector{background:radial-gradient(ellipse at 100% 50%,#123b6425,transparent 65%),#0a1017;border-color:#ffffff15}
+.apex-editorial .selector-grid{display:grid;grid-template-columns:1fr;gap:26px}
+.apex-editorial .selector-list{grid-column:1;grid-template-columns:1fr 1fr;border-top:1px solid #ffffff20;gap:0}
+.apex-editorial .selector-list button{font-size:11px;min-height:62px;padding:12px 8px;gap:8px;color:#a1afc0;border-bottom-color:#ffffff18}
+.apex-editorial .selector-list button.active{border-left:0;background:linear-gradient(90deg,#2d8cff24,transparent);color:#fff;box-shadow:inset 0 -1px #2d8cff}
+.apex-editorial .selector-image{min-height:370px;border:0;border-bottom:1px solid #41678d;box-shadow:0 35px 60px #0006}
+.apex-editorial .selector-image img{filter:saturate(.75) contrast(1.1)}
+.apex-editorial .selector-image>span{left:0;bottom:0;border:0;border-top:1px solid #5792d1;background:#07111eef;font-family:monospace;letter-spacing:.08em;font-size:12px;padding:12px 18px}
+.apex-editorial .selector-copy{padding:0;align-self:center}
+.apex-editorial .selector-copy h3{font-size:32px;line-height:1.1}
+.apex-editorial .selector-copy p{font-size:15px;color:#a5b3c2;line-height:1.8}
+.apex-editorial .selector-copy li{font-size:13px;border-color:#ffffff15;padding:12px 0}
+.apex-editorial .work-grid{grid-template-columns:1fr;gap:30px}
+.apex-editorial .work figure{border:0;background:#101820}
+.apex-editorial .work figure img{height:430px;filter:saturate(.7) contrast(1.1)}
+.apex-editorial .work figcaption{padding:80px 20px 24px;background:linear-gradient(transparent,#020810f5)}
+.apex-editorial .work figcaption b{font-size:26px;letter-spacing:-.04em}
+.apex-editorial .work figcaption span{font-size:12px;line-height:1.8;color:#acbdce}
+.apex-editorial .process{background:linear-gradient(140deg,#131e2a,#090e14);border-color:#ffffff15}
+.apex-editorial .process .steps{border-color:#4a627c;margin-block:30px}
+.apex-editorial .process .steps div{padding:20px 14px;border-color:#ffffff14}
+.apex-editorial .process .steps p{font-size:14px;line-height:1.7;margin-top:25px}
+.apex-editorial .apex-voices{background:#090e14}
+.testimonial-grid figure{border:0;border-top:1px solid #4b6580;background:transparent;padding:26px 0}
+.testimonial-grid blockquote{font-size:19px;line-height:1.7;font-weight:400;color:#c8d1dc;letter-spacing:-.015em}
+.testimonial-grid figcaption{border-color:#ffffff18}
+.voice-label{color:#849db9;font-size:9px}
+.apex-editorial .final-cta{position:relative;background:linear-gradient(#05090bd9,#05090bf2),url('/apex-hero.png') center 60%/cover;padding:66px 20px;border-top:1px solid #316ba7}
+.apex-editorial .final-cta h2{font-size:42px;max-width:800px}
+
+/* Service stories: a run of lit display bays rather than a card grid. */
+.apex-editorial .page-hero,.apex-estimate .page-hero{position:relative;padding:48px 0 45px;background:radial-gradient(ellipse at 80% 0,#1b4b763b,transparent 65%),linear-gradient(125deg,#0c121b,#070b0f);border-bottom:1px solid #ffffff20}
+.apex-editorial .page-hero:after,.apex-estimate .page-hero:after{width:1px;height:auto;top:20px;bottom:20px;right:20px;transform:none;background:linear-gradient(transparent,#2d8cff99,transparent);border:0;box-shadow:0 0 30px #2d8cff66}
+.apex-editorial .page-hero h1,.apex-estimate .page-hero h1{font-size:48px;line-height:1.02;max-width:960px;margin-bottom:22px;text-wrap:balance}
+.apex-editorial .page-hero .wrap>p:last-child,.apex-estimate .page-hero .wrap>p:last-child{font-size:14px;line-height:1.85;color:#a4b2c3;max-width:610px;padding-right:8px}
+.apex-editorial .service-grid{display:block}
+.apex-editorial .service-card{position:relative;padding:0 0 35px;border:0;border-bottom:1px solid #ffffff22;margin-bottom:45px;box-shadow:none;transform:none}
+.apex-editorial .card-hit{display:grid;grid-template-columns:1fr;padding:0;outline-offset:8px}
+.apex-editorial .service-card .card-hit>div{font-size:11px;letter-spacing:.08em;color:#a9c7e9;align-items:center;gap:15px}
+.apex-editorial .service-card .card-hit>div>span{font-family:monospace;font-size:28px;font-weight:400;color:#647a91}
+.apex-editorial .service-card .card-hit>div>small{font-size:12px;color:#dbe8f5;letter-spacing:.03em}
+.apex-editorial .service-card img{width:100%;height:auto;aspect-ratio:1.1;object-fit:cover;border:0;filter:saturate(.7) contrast(1.08);margin:20px 0 24px}
+.apex-editorial .service-card h2{font-size:34px;line-height:1.08;margin:0 0 15px;max-width:500px}
+.apex-editorial .service-card p{min-height:0;max-width:500px;font-size:15px;line-height:1.8;color:#a3b2c3;margin-bottom:14px}
+.apex-editorial .service-card .text-link{font-size:10px;color:#84baff;min-height:48px}
+.apex-editorial .service-card .card-actions{display:grid;grid-template-columns:1fr 1fr;padding:0;border-top:1px solid #ffffff20;gap:18px;margin-top:10px}
+.apex-editorial .card-actions a{font-size:10px;min-height:48px;color:#9faebf;text-decoration:none;line-height:1.5;letter-spacing:.05em}
+.apex-editorial .service-hero{display:flex;flex-direction:column;min-height:0;background:#060b10}
+.apex-editorial .service-hero>img{position:relative;width:100%;height:370px;filter:saturate(.65) contrast(1.12);object-position:center}
+.apex-editorial .service-hero:after{display:none}
+.apex-editorial .service-hero-copy{position:relative;grid-column:auto;width:calc(100% - 40px);max-width:1280px;margin:auto;padding:32px 0 50px}
+.apex-editorial .service-hero-copy .kicker{font-size:10px;font-family:monospace}
+.apex-editorial .service-hero-copy h1{font-size:52px;line-height:1.02;max-width:600px}
+.apex-editorial .service-hero-copy>p:not(.kicker){font-size:15px;line-height:1.85;color:#a5b3c3;max-width:580px}
+.apex-editorial .service-hero-copy .actions{display:grid;grid-template-columns:1fr;gap:12px;max-width:430px}
+.apex-editorial .soft{background:#101820}
+.apex-editorial .detail-grid{grid-template-columns:1fr;gap:24px}
+.apex-editorial .detail-grid h2{font-size:42px;line-height:1.1}
+.apex-editorial .benefits{display:block}
+.apex-editorial .benefits>div{border-top:1px solid #3f5973;padding-top:22px;margin-top:28px}
+.apex-editorial .benefits h3{font-size:24px;margin-top:12px}
+.apex-editorial .benefits p{font-size:14px;color:#a1b2c6}
+.apex-editorial .benefits b{font-family:monospace;font-size:12px}
+.apex-editorial .package-grid{grid-template-columns:1fr;gap:24px}
+.apex-editorial .package-grid article,.apex-editorial .compare article{padding:30px 24px;background:linear-gradient(140deg,#182534,#0a111a 75%);border:1px solid #425b744f;box-shadow:0 20px 40px #0003;border-radius:0}
+.apex-editorial .package-grid h3{font-size:34px;margin-top:20px}
+.apex-editorial .package-grid article>span{font-family:monospace;font-size:14px;color:#b8d8ff}
+.apex-editorial .package-grid li,.apex-editorial .compare li{font-size:14px;line-height:1.6;border-color:#ffffff15;padding:14px 0}
+.apex-editorial .package-grid .btn{width:100%;margin-top:16px}
+.apex-editorial .faq{grid-template-columns:1fr;gap:25px}
+.apex-editorial .faq summary{min-height:48px;font-size:16px}
+.apex-editorial .faq details p{font-size:14px;line-height:1.9}
+.apex-editorial .inline-cta{background:radial-gradient(at 90% 50%,#1b4e8155,transparent 75%),#0a1119;padding:60px 20px;border-top:1px solid #ffffff20}
+.apex-editorial .inline-cta h2{font-size:42px;line-height:1.05}
+.apex-editorial .builder{grid-template-columns:minmax(0,1fr);gap:28px}
+.apex-editorial .builder>*{min-width:0}
+.apex-editorial .builder>aside{position:static;background:#101923;border:0;border-top:2px solid #4b8fd6;padding:24px}
+.apex-editorial .builder label,.apex-editorial .builder legend{font-size:11px;line-height:1.6;letter-spacing:.04em;color:#bdcbdc}
+.apex-editorial .builder select{min-width:0;max-width:100%;width:100%;font-size:16px;min-height:52px;padding:12px;background:#080e15;border:1px solid #5a6c82;color:#f1f3f6;border-radius:0}
+.apex-editorial .builder .check{min-height:48px;align-items:center;gap:14px;font-size:14px;border-bottom:1px solid #ffffff12;margin:0;padding:9px 0}
+.apex-editorial .builder .check input{flex:0 0 20px;width:20px;height:20px;margin:0}
+.apex-editorial .compare{grid-template-columns:minmax(0,1fr);gap:22px}
+.apex-editorial .compare article{min-width:0;padding:30px;overflow-wrap:anywhere}
+.apex-editorial .compare article.selected{border:1px solid #579fff;box-shadow:inset 0 3px #2d8cff,0 0 50px #2d8cff0d}
+.apex-editorial .compare article>input{width:22px;height:22px;right:26px;top:23px;accent-color:#2d8cff}
+.apex-editorial .compare h2{font-size:36px;line-height:1.1;max-width:80%;margin:20px 0 15px}
+.apex-editorial .compare strong{font:400 21px/1.5 monospace;color:#b8d8ff}
+.apex-editorial .compare .btn{width:100%;margin-top:8px}
+.apex-editorial .builder-summary{display:block;padding:26px;background:#0a121c;border:1px solid #32475e;margin-top:26px}
+.apex-editorial .builder-summary b{font-size:22px;line-height:1.5;letter-spacing:-.025em}
+.apex-editorial .builder-summary :is(span,small){font-size:12px;color:#9fb2c9}
+.apex-editorial .builder-summary .btn{width:100%;margin-top:22px}
+.apex-editorial .gallery-filter-bar{background:#101923;border:0;border-top:1px solid #486786}
+.apex-editorial .filters.compact{flex-wrap:wrap;overflow:visible;margin:0;padding:0;gap:6px}
+.apex-editorial .filters.compact button{white-space:normal;min-height:44px;max-width:100%;font-size:11px;padding:10px}
+.apex-editorial .gallery-card{background:#0b121a;border:0;border-bottom:1px solid #3d5773}
+.apex-editorial .gallery-card.active{box-shadow:inset 0 -2px #2d8cff}
+.apex-editorial .gallery-card img{filter:saturate(.75) contrast(1.05)}
+.apex-editorial .editorial>img{border:0;filter:saturate(.65) contrast(1.12)}
+.apex-editorial .editorial h2,.shop-story h2{font-size:38px;line-height:1.15}
+.shop-story article{border-color:#526e8b}
+.apex-editorial .contact-grid form{background:#101923;border-color:#354c66}
+
+/* A thumb-sized work order. The seven original steps and DOM order are retained. */
+.apex-estimate .page-hero{padding-block:24px}
+.apex-estimate .page-hero h1{font-size:32px;margin-bottom:12px;max-width:660px}
+.apex-estimate .page-hero .wrap>p:last-child{font-size:12px;line-height:1.65;margin-bottom:0}
+.apex-estimate>.section{padding:28px 0 65px;background:radial-gradient(at 100% 0,#2d8cff0f,transparent 50%),#080d13}
+.apex-estimate .progress{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:24px}
+.apex-estimate .progress button{min-width:0;min-height:48px;padding:9px 0;border-top:2px solid #344458;color:#8f9fb3;text-align:center}
+.apex-estimate .progress button span{font:12px/1.5 monospace;display:block}
+.apex-estimate .progress button small{display:block;font-size:8px;letter-spacing:0;line-height:1.5}
+.apex-estimate .progress button.active{border-color:#2d8cff;color:#e6f1ff;background:linear-gradient(#2d8cff20,transparent)}
+.apex-estimate .progress button.done{border-color:#6999cf;color:#b1d5ff}
+.apex-estimate .estimate-card{max-width:960px;min-width:0;padding:26px 20px;background:linear-gradient(135deg,#15212d,#0c131c 70%);border:1px solid #3e526b;border-top-color:#85a3c4;box-shadow:0 25px 65px #0005}
+.apex-estimate .step-title{gap:15px;border-color:#ffffff22;margin-bottom:24px;padding-bottom:20px;align-items:flex-start}
+.apex-estimate .step-title>span{font:14px/1.6 monospace;color:#68acff;padding-top:3px}
+.apex-estimate .step-title h2{font-size:29px;line-height:1.05;letter-spacing:-.045em}
+.apex-estimate .step-title p{font-size:12px;color:#98aac0;line-height:1.75;margin-top:10px}
+.apex-estimate .form-grid{grid-template-columns:minmax(0,1fr);gap:21px}
+.apex-estimate label{display:block;min-width:0;font-size:12px;line-height:1.6;letter-spacing:.025em;color:#c2cede}
+.apex-estimate :is(input,select,textarea){font-size:16px;min-height:52px;min-width:0;max-width:100%;width:100%;background:#060c13;border:1px solid #57708e;color:#f1f3f6;padding:13px 12px;border-radius:0;accent-color:#2d8cff;color-scheme:dark}
+.apex-estimate textarea{line-height:1.65}
+.apex-estimate .sample-link{display:block;min-height:48px;text-align:left;color:#8fc4ff;font-size:12px;text-underline-offset:5px;margin-bottom:12px}
+.apex-estimate .form-status{color:#9dd6bb;font-size:12px;line-height:1.7}
+.apex-estimate .choice-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+.apex-estimate .choice{display:flex;align-items:center;gap:16px;min-height:87px;border:1px solid #41566e;background:#0a121c;padding:17px}
+.apex-estimate .choice.selected{background:linear-gradient(100deg,#193a61,#0d1b2b);border-color:#559fff;box-shadow:inset 3px 0 #2d8cff}
+.apex-estimate .choice input{min-height:22px;width:22px;height:22px;flex:0 0 22px;margin:0;padding:0;accent-color:#2d8cff}
+.apex-estimate .choice span{min-width:0;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.apex-estimate .choice small{font:12px/1.7 monospace;color:#9fb9d9;margin-top:5px}
+.apex-estimate .estimate-card>label{margin-top:22px}
+.apex-estimate .subhead{font-size:20px;margin-top:28px}
+.apex-estimate .chips{gap:9px}
+.apex-estimate .chips button{min-height:48px;font-size:12px;padding:12px;border-color:#4b6582;color:#b9c9dd;background:#0a131f}
+.apex-estimate .chips button.active{background:#214c7e;border-color:#619bdd;color:#fff}
+.apex-estimate .estimate-nav{gap:16px;padding-top:22px;margin-top:27px;border-top:1px solid #ffffff20;align-items:stretch}
+.apex-estimate .estimate-nav>*{flex:1;min-width:0}
+.apex-estimate .estimate-nav .btn{min-height:54px;padding-inline:14px}
+.apex-estimate .estimate-nav .btn:disabled{opacity:.55;color:#b7cbe2;background:#203851;border-color:#415a75;box-shadow:none}
+.apex-estimate .check{display:flex;align-items:center;gap:14px;min-height:48px}
+.apex-estimate .check input{width:22px;min-height:22px;height:22px;flex:0 0 22px;margin:0;padding:0}
+.apex-estimate :is(.uploader,.camera-picker){background:#07131f;border-color:#496b91;color:#c1d8f4;min-height:130px;font-size:14px;padding:24px 14px}
+.apex-estimate :is(.uploader,.camera-picker) span{font-size:11px;line-height:1.8;color:#99adc4;text-align:center}
+.apex-estimate .review-grid{background:#44556b;gap:1px}
+.apex-estimate .review-grid>div{background:#0d1824;min-width:0;padding:18px}
+.apex-estimate .review-grid small{color:#7f9bbd;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}
+.apex-estimate .review-grid b{font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.apex-estimate .notice{background:#142940;border-color:#559eea;color:#aec7e4;font-size:12px;line-height:1.8}
+.apex-estimate .success{padding:22px 0}
+.apex-estimate .success h2{font-size:36px;line-height:1.1}
+.apex-estimate .success p{font-size:14px;line-height:1.8;color:#acbdd0}
+
+/* Shared public frame; all navigation remains visible without a horizontal strip. */
+.app:not(.admin-app)>.site-header{background:#080d13ef;border-bottom:1px solid #53657950;height:68px;box-shadow:0 5px 30px #0003}
+.app:not(.admin-app)>.site-header .mark i{border-width:1px;box-shadow:0 0 22px #2d8cff22}
+.app:not(.admin-app)>.site-header .mark b{font-size:15px;letter-spacing:.16em}
+.app:not(.admin-app)>.site-header .header-actions{gap:8px}
+.app:not(.admin-app)>.site-header .header-actions .btn{display:inline-flex;min-height:44px;font-size:9px;padding-inline:10px;background:transparent;border-color:#6688af;color:#cce2ff}
+.app:not(.admin-app)>.site-header .menu{width:44px;height:44px;font-size:24px}
+.app:not(.admin-app)>.demo-bar{background:#0a111a;border-bottom:1px solid #ffffff12;padding:8px 15px;font-size:9px;line-height:1.7;letter-spacing:.04em}
+.app:not(.admin-app)>.demo-bar span{display:block}
+.app:not(.admin-app)>.demo-bar span:last-child{display:block;color:#b3c1d1}
+.hits-demo-nav{background:#05090d;border-color:#ffffff15;box-shadow:none}
+.hits-demo-nav__links :is(a,button){border-color:#4b5d7380;background:transparent;min-height:38px;border-radius:0;color:#c1cddb}
+.hits-demo-nav__links .hits-demo-nav__tour{background:#102943;color:#a8d1ff;border-color:#457ab4}
+.app:not(.admin-app)>footer{background:#05080c;border-top:1px solid #2d4969}
+.app:not(.admin-app)>footer .footer-grid{gap:30px}
+.app:not(.admin-app)>footer .footer-grid p,.app:not(.admin-app)>footer .footer-grid a{line-height:1.8;font-size:12px}
+.app:not(.admin-app)>footer .footer-top{gap:22px}
+@media(max-width:680px){
+  :root{--hits-demo-nav-height:84px}
+  :root:has(.hits-demo-nav__links>:nth-child(4)){--hits-demo-nav-height:130px}
+  .hits-demo-nav{height:var(--hits-demo-nav-height);grid-template-rows:26px 1fr;padding:4px 10px}
+  .hits-demo-nav__identity{font-size:8px;gap:8px}
+  .hits-demo-nav__mark{height:20px;min-width:35px;font-size:9px}
+  .hits-demo-nav__links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;width:100%;min-width:0}
+  .hits-demo-nav__links:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hits-demo-nav__links :is(a,button){width:100%;min-width:0;min-height:44px;white-space:normal;font-size:8px;line-height:1.4;padding:5px;letter-spacing:.05em;text-align:center}
+  .apex-editorial :is(.service-grid,.compare,.package-grid,.builder,.intro,.detail-grid,.selector-grid)>*,.apex-estimate :is(.form-grid,.choice-grid,.review-grid)>*{min-width:0}
+  .apex-editorial .gallery-grid-v4{grid-template-columns:minmax(0,1fr)}
+  .app:not(.admin-app) .nav.open{max-height:calc(100svh - var(--hits-demo-nav-height) - 68px);overflow-y:auto;gap:7px;padding:20px}
+  .app:not(.admin-app) .nav.open a{min-height:44px;display:flex;align-items:center;width:100%;border-bottom:1px solid #ffffff14}
+}
+@media(min-width:681px){
+  .apex-editorial .wrap,.apex-estimate .wrap{width:calc(100% - 80px)}
+  .apex-editorial .section{padding-block:100px}
+  .apex-editorial .hero{height:760px;min-height:0}
+  .apex-editorial .hero-copy{inset:70px auto 60px max(40px,calc((100vw - 1280px)/2));width:570px;display:block}
+  .apex-editorial .hero-copy h1{font-size:clamp(65px,7.5vw,112px);line-height:.93;max-width:850px;margin-bottom:30px}
+  .apex-editorial .hero-copy>p:not(.eyebrow){font-size:16px;line-height:1.8;width:430px;margin:24px 0 30px}
+  .apex-editorial .hero-copy .actions{display:flex;gap:14px}
+  .apex-editorial .hero-copy .btn{font-size:10px;min-height:52px;padding-inline:20px}
+  .apex-editorial .hero-shade{background:linear-gradient(90deg,#04080ddd 0%,#04080d99 28%,transparent 69%),linear-gradient(0deg,#070b0f,transparent 28%)}
+  .apex-editorial .hero-index{display:flex;left:40px;right:40px;bottom:20px;border:0;font-size:9px;letter-spacing:.2em}
+  .apex-editorial .intro{grid-template-columns:1fr 1fr;gap:32px 80px;padding-block:100px}
+  .apex-editorial .intro h2{font-size:60px}
+  .apex-editorial .section-head h2{font-size:60px}
+  .apex-editorial .section-head{display:flex}
+  .apex-editorial .selector-grid{grid-template-columns:1.2fr 1fr}
+  .apex-editorial .selector-list{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .apex-editorial .selector-list button{font-size:13px}
+  .apex-editorial .selector-image{min-height:480px}
+  .apex-editorial .selector-copy{padding:30px}
+  .apex-editorial .work-grid{grid-template-columns:1.4fr 1fr;gap:30px;align-items:start}
+  .apex-editorial .work figure:nth-child(2){margin-top:110px}
+  .apex-editorial .work figure img{height:560px}
+  .apex-editorial .final-cta,.apex-editorial .inline-cta{padding-inline:max(40px,calc((100vw - 1280px)/2));padding-block:95px}
+  .apex-editorial .final-cta h2,.apex-editorial .inline-cta h2{font-size:64px}
+  .apex-editorial .page-hero,.apex-estimate .page-hero{padding:70px 0 60px}
+  .apex-editorial .page-hero h1{font-size:86px;max-width:1000px}
+  .apex-editorial .page-hero .wrap>p:last-child{font-size:16px}
+  .apex-editorial .service-card{padding:0 0 35px;margin-bottom:65px}
+  .apex-editorial .service-card .card-hit{grid-template-columns:1.35fr 1fr;grid-template-rows:auto auto 1fr auto;gap:0 45px;align-items:start}
+  .apex-editorial .service-card img{grid-column:1;grid-row:1/5;margin:0;aspect-ratio:1.3;height:100%;min-height:350px}
+  .apex-editorial .service-card .card-hit>div{grid-column:2;margin-bottom:28px}
+  .apex-editorial .service-card h2{grid-column:2;font-size:44px}
+  .apex-editorial .service-card p{grid-column:2;font-size:16px;line-height:1.8}
+  .apex-editorial .service-card .text-link{grid-column:2}
+  .apex-editorial .service-card .card-actions{margin-left:calc((100% - 45px)*.5745 + 45px);gap:20px}
+  .apex-editorial .service-card:nth-child(even) .card-hit{grid-template-columns:1fr 1.35fr}
+  .apex-editorial .service-card:nth-child(even) img{grid-column:2}
+  .apex-editorial .service-card:nth-child(even) :is(.card-hit>div,h2,p,.text-link){grid-column:1}
+  .apex-editorial .service-card:nth-child(even) .card-actions{margin-left:0;margin-right:calc((100% - 45px)*.5745 + 45px)}
+  .apex-editorial .service-hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;padding-block:50px;min-height:640px}
+  .apex-editorial .service-hero>img{height:100%;min-height:540px;object-fit:cover;grid-column:1}
+  .apex-editorial .service-hero-copy{width:auto;margin:0;padding:35px 45px;grid-column:2}
+  .apex-editorial .service-hero-copy h1{font-size:60px}
+  .apex-editorial .service-hero-copy .actions{display:flex;flex-wrap:wrap;max-width:none}
+  .apex-editorial .detail-grid{grid-template-columns:.8fr 1.4fr;gap:80px}
+  .apex-editorial .detail-grid h2{font-size:58px}
+  .apex-editorial .benefits>div:first-child{margin-top:0}
+  .apex-editorial .package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .apex-editorial .faq{grid-template-columns:.8fr 1.2fr;gap:60px}
+  .apex-editorial .builder{grid-template-columns:280px minmax(0,1fr);gap:40px}
+  .apex-editorial .builder>aside{align-self:start;position:sticky;top:calc(var(--hits-demo-nav-height) + 92px)}
+  .apex-editorial .compare{grid-template-columns:1fr}
+  .apex-estimate .page-hero{padding-block:45px}
+  .apex-estimate .page-hero h1{font-size:62px;max-width:800px}
+  .apex-estimate>.section{padding-top:40px}
+  .apex-estimate .progress{max-width:960px;margin:0 auto 28px}
+  .apex-estimate .progress button small{font-size:11px}
+  .apex-estimate .estimate-card{padding:40px}
+  .apex-estimate .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+  .apex-estimate .choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .apex-estimate .step-title h2{font-size:36px}
+}
+@media(min-width:1100px){
+  .apex-editorial .hero{height:min(840px,calc(100svh - 120px));min-height:690px}
+  .apex-editorial .hero-copy{top:80px}
+  .apex-editorial .hero-copy h1{font-size:108px}
+  .apex-editorial .hero-copy .eyebrow{font-size:10px}
+  .apex-editorial .compare{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .apex-editorial .compare h2{font-size:34px}
+}
+@media(prefers-reduced-motion:reduce){.apex-editorial *,.apex-estimate *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
