@@ -30,6 +30,34 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+.dev.vars*
+node_modules/
+
+# Credentials, private keys, local databases, and real customer material.
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+credentials.json
+credentials.*.json
+service-account*.json
+secrets/
+.secrets/
+.aws/
+.ssh/
+client-data/
+customer-data/
+private-data/
+uploads/
+backups/
+*.sqlite
+*.sqlite3
+*.db
+*.tfstate*
+*.tsbuildinfo
 
 # vercel
 .vercel
